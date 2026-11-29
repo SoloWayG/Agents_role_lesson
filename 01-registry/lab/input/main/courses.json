@@ -1,0 +1,12 @@
+[
+  {
+    "course_id": "EDU",
+    "title": "Методика проектного обучения",
+    "pass_score": 70
+  },
+  {
+    "course_id": "DATA",
+    "title": "Анализ учебных данных",
+    "pass_score": 80
+  }
+]

@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+/01-registry/lab/work/
+/02-assessment-generator/lab/work/
+/02-assessment-generator/lab/release/
+/02-assessment-generator/example-output/
