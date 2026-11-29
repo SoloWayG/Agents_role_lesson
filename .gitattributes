@@ -2,3 +2,5 @@
 *.zip binary
 /03-four-faculties/data/**/*.csv -text
 /03-four-faculties/lab/*.pdf binary
+/docs/*.pdf binary
+/docs/*.pptx binary
