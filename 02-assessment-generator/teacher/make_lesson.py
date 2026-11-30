@@ -1,14 +1,24 @@
 """Пример решения для преподавателя. Python 3.9+, стандартная библиотека."""
 
 import argparse
-from decimal import Decimal, ROUND_HALF_UP
-from html import escape
 import json
+from fractions import Fraction
+from html import escape
 from pathlib import Path
+from string import punctuation
+
+
+MARKDOWN_TEXT = str.maketrans({
+    char: f"&#{ord(char)};" for char in punctuation + "\t\r\n"
+})
 
 
 def number(value):
-    return str(value.quantize(Decimal("0.1"), rounding=ROUND_HALF_UP)).replace(".", ",")
+    tenths, remainder = divmod(value.numerator * 10, value.denominator)
+    if 2 * remainder >= value.denominator:
+        tenths += 1
+    whole, fraction = divmod(tenths, 10)
+    return f"{whole},{fraction}"
 
 
 def compute(values):
@@ -17,8 +27,8 @@ def compute(values):
         raise ValueError("Для варианта нужно хотя бы одно измерение")
     n = len(ordered)
     total = sum(ordered)
-    center = Decimal(ordered[(n - 1) // 2] + ordered[n // 2]) / 2
-    return ordered, total, Decimal(total) / n, center
+    center = Fraction(ordered[(n - 1) // 2] + ordered[n // 2], 2)
+    return ordered, total, Fraction(total, n), center
 
 
 def worksheet(variant):
@@ -41,7 +51,7 @@ def student_html(variants):
     css = """
 @page { size: A4; margin: 17mm 19mm; }
 * { box-sizing: border-box; }
-body { color: #172c30; font: 12pt/1.43 "Source Sans 3", Arial, sans-serif; margin: 0; }
+body { color: #181818; font: 12pt/1.43 "Source Sans 3", Arial, sans-serif; margin: 0; }
 .sheet { max-width: 172mm; margin: 12mm auto; }
 header, footer { font-size: 10pt; }
 h1 { font: bold 26pt/1.1 Georgia, serif; margin: 5mm 0 2mm; }
@@ -61,7 +71,8 @@ def make_key(variants):
     comments = []
     for variant in variants:
         ordered, total, mean, median = compute(variant["values"])
-        code = variant["id"]
+        code = variant["id"].translate(MARKDOWN_TEXT)
+        context = variant["context"].translate(MARKDOWN_TEXT)
         rows.append(f"| {code} | {len(ordered)} | {total} | {number(mean)} | {number(median)} |")
         if mean == median:
             explanation = f"Можно назвать любой показатель. Оба дают {number(mean)} мин."
@@ -71,7 +82,7 @@ def make_key(variants):
         else:
             explanation = (f"Я бы назвал медиану {number(median)} мин. Самое короткое ожидание "
                            f"{ordered[0]} мин тянет среднее {number(mean)} мин вниз.")
-        comments.extend(["", f"## {code} · {variant['context']}", "",
+        comments.extend(["", f"## {code} · {context}", "",
                          "Упорядоченные минуты — " + ", ".join(map(str, ordered)) + ".", "", explanation])
     return "\n".join(rows + comments) + "\n"
 
@@ -84,7 +95,7 @@ GUIDE = """# Как провести и проверить контрольну�
 |---|---:|---|
 | Наблюдения | 2 | 1 за правильное n. Ещё 1 за объяснение, что ноль учитывают, а пропуск исключают. |
 | Среднее | 3 | По 1 за верную сумму, деление суммы на размер выбранного ряда и верный ответ по исходным данным. |
-| Медиана | 3 | По 1 за верный упорядоченный ряд, верный способ найти центр выбранного ряда и верный итог по исходным данным. |
+| Медиана | 3 | По 1 за полный упорядоченный ряд исходных измерений, верный способ найти центр выбранного ряда и верный итог по исходным данным. |
 | Рекомендация | 2 | 1 за выбранный показатель и 1 за обоснование по конкретным наблюдениям. |
 
 ## Как выставить частичный балл

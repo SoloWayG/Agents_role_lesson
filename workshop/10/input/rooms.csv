@@ -1,0 +1,4 @@
+room,capacity,projector,computers,accessible
+R1,32,1,0,1
+R2,24,0,1,1
+R3,18,1,0,0
