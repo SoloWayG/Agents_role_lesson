@@ -1,0 +1,42 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "agents": {
+    "coordinator": {
+      "description": "Ведущий переговорной игры с Мариной и деканом",
+      "mode": "primary",
+      "system": "{file:../roles/coordinator.md}\n\n{file:coordinator-native.md}",
+      "permissions": [
+        { "action": "*", "resource": "*", "effect": "deny" },
+        { "action": "read", "resource": "cases/*", "effect": "allow" },
+        { "action": "read", "resource": "sessions/*", "effect": "allow" },
+        { "action": "read", "resource": "docs/*", "effect": "allow" },
+        { "action": "read", "resource": "scripts/*", "effect": "allow" },
+        { "action": "edit", "resource": "sessions/request.json", "effect": "allow" },
+        { "action": "shell", "resource": "python3 scripts/session.py *", "effect": "allow" },
+        { "action": "shell", "resource": "python scripts/session.py *", "effect": "allow" },
+        { "action": "shell", "resource": "python -X utf8 scripts/session.py *", "effect": "allow" },
+        { "action": "subagent", "resource": "counterpart", "effect": "allow" },
+        { "action": "subagent", "resource": "dean", "effect": "allow" },
+        { "action": "subagent", "resource": "evaluator", "effect": "allow" }
+      ]
+    },
+    "counterpart": {
+      "description": "Марина — преподаватель, защищающий условия подготовки заданий",
+      "mode": "subagent",
+      "system": "{file:../roles/counterpart.md}",
+      "permissions": [{ "action": "*", "resource": "*", "effect": "deny" }]
+    },
+    "dean": {
+      "description": "Декан — принимает план и решает вопрос административного слота",
+      "mode": "subagent",
+      "system": "{file:../roles/dean.md}",
+      "permissions": [{ "action": "*", "resource": "*", "effect": "deny" }]
+    },
+    "evaluator": {
+      "description": "Оценщик завершённых переговоров по цитатам и программному счёту",
+      "mode": "subagent",
+      "system": "{file:../roles/evaluator.md}",
+      "permissions": [{ "action": "*", "resource": "*", "effect": "deny" }]
+    }
+  }
+}
