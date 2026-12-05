@@ -1,7 +1,4 @@
 __pycache__/
 *.pyc
-/01-registry/lab/work/
-/02-assessment-generator/lab/work/
-/02-assessment-generator/lab/release/
-/02-assessment-generator/example-output/
-/03-four-faculties/work/
+/03-quiz-and-grading/output/
+/04-four-faculties/work/

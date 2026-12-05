@@ -1,0 +1,28 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "harness": {
+    "default": "current",
+    "providers": {
+      "gigachat": "current",
+      "giga4-opd": "current"
+    }
+  },
+  "permission": {
+    "read": "allow",
+    "glob": "allow",
+    "grep": "allow",
+    "list": "allow",
+    "task": "allow",
+    "write": "allow",
+    "edit": "allow",
+    "bash": "allow",
+    "question": "deny",
+    "todowrite": "deny",
+    "todoupdate": "deny",
+    "todoread": "deny",
+    "websearch": "deny",
+    "webfetch": "deny",
+    "computer_use": "deny",
+    "computer_use_read": "deny"
+  }
+}
