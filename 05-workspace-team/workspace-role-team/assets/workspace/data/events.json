@@ -1,5 +1,0 @@
-[
-  {"date": "02.12", "time": "10:00", "title": "Разбор задач", "room": "А-203", "status": "confirmed"},
-  {"date": "02.12", "time": "14:00", "title": "Практикум по графикам", "room": "Б-105", "status": "cancelled"},
-  {"date": "03.12", "time": "11:00", "title": "Консультация перед зачётом", "room": "В-310", "status": "tentative"}
-]
