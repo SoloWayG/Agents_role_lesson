@@ -1,0 +1,454 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Кейс 3 — Контрольная к первой паре и спор двух проверяющих</title>
+  <style>
+@page {
+  size: A4;
+  margin: 12mm 13mm;
+}
+* { box-sizing: border-box; }
+html {
+  background: #F3F6FB;
+  color: #1C2536;
+  font-family: 'Inter', 'Segoe UI', Arial, sans-serif;
+  font-size: 10.2pt;
+  line-height: 1.46;
+}
+body { margin: 0; }
+main {
+  max-width: 920px;
+  margin: 18px auto;
+  padding: 28px 34px 36px;
+  background: #FFFFFF;
+  border-top: 6px solid #1E50A0;
+  border-radius: 6px;
+  box-shadow: 0 4px 18px rgba(30, 80, 160, 0.08);
+}
+.brand-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding-bottom: 12px;
+  margin-bottom: 14px;
+  border-bottom: 1.5px solid #B9C8DD;
+}
+.brand-bar img.logos {
+  height: 36px;
+  width: auto;
+  display: block;
+}
+.pill-orange {
+  display: inline-block;
+  background: #F94B00;
+  color: #FFFFFF;
+  font-weight: 700;
+  font-size: 8.6pt;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  padding: 4px 11px;
+  border-radius: 5px;
+}
+.kicker {
+  color: #1E50A0;
+  font-weight: 700;
+  font-size: 8.8pt;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  margin: 10px 0 4px;
+}
+h1 {
+  color: #1E50A0;
+  font-size: 20pt;
+  line-height: 1.16;
+  font-weight: 800;
+  margin: 4px 0 8px;
+}
+h2 {
+  color: #1E50A0;
+  font-size: 14.5pt;
+  line-height: 1.22;
+  font-weight: 800;
+  margin: 20px 0 8px;
+  padding-top: 8px;
+  border-top: 2px solid #EAF0F8;
+  break-after: avoid;
+}
+h3 {
+  color: #1E50A0;
+  font-size: 11.6pt;
+  line-height: 1.26;
+  font-weight: 700;
+  margin: 14px 0 6px;
+  break-after: avoid;
+}
+p { margin: 6px 0; }
+ul, ol { margin: 6px 0; padding-left: 20px; }
+li { margin: 3px 0; }
+a { color: #1E50A0; text-decoration: underline; text-underline-offset: 2px; }
+code {
+  font-family: 'Consolas', 'Courier New', monospace;
+  font-size: 9.2pt;
+  background: #EAF0F8;
+  color: #143A78;
+  padding: 1px 5px;
+  border-radius: 4px;
+}
+.meta-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 8px 0 12px;
+}
+.meta-chip {
+  background: #EAF0F8;
+  border: 1px solid #B9C8DD;
+  color: #1E50A0;
+  font-size: 8.9pt;
+  font-weight: 600;
+  padding: 3px 10px;
+  border-radius: 5px;
+}
+.sky-box {
+  background: #EAF0F8;
+  border: 1px solid #B9C8DD;
+  border-radius: 8px;
+  padding: 11px 14px;
+  margin: 10px 0;
+  break-inside: avoid;
+}
+.peach-box {
+  background: #FFF5EA;
+  border: 1px solid #F3C7A4;
+  border-left: 4px solid #F94B00;
+  border-radius: 7px;
+  padding: 10px 14px;
+  margin: 10px 0;
+  break-inside: avoid;
+}
+.grid-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin: 10px 0;
+}
+.goal-card {
+  background: #EAF0F8;
+  border: 1px solid #B9C8DD;
+  border-radius: 8px;
+  padding: 10px 13px;
+  break-inside: avoid;
+}
+.goal-card.max {
+  background: #FFF5EA;
+  border-color: #F3C7A4;
+}
+.goal-card .gt {
+  font-weight: 700;
+  color: #1E50A0;
+  font-size: 10pt;
+  margin-bottom: 4px;
+}
+.goal-card.max .gt { color: #F94B00; }
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 10px 0 12px;
+  font-size: 9.4pt;
+}
+th {
+  background: #1E50A0;
+  color: #FFFFFF;
+  font-weight: 700;
+  text-align: left;
+  padding: 7px 9px;
+}
+td {
+  padding: 6px 9px;
+  border-bottom: 1px solid #B9C8DD;
+  vertical-align: top;
+}
+tbody tr:nth-child(odd) td { background: #EAF0F8; }
+tbody tr:nth-child(even) td { background: #FFFFFF; }
+tr { break-inside: avoid; }
+.step-card {
+  border: 1px solid #B9C8DD;
+  border-radius: 8px;
+  padding: 10px 13px;
+  margin: 9px 0;
+  background: #FFFFFF;
+  break-inside: avoid;
+}
+.step-head {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin-bottom: 5px;
+}
+.step-badge {
+  background: #1E50A0;
+  color: #FFFFFF;
+  font-weight: 800;
+  font-size: 9.2pt;
+  min-width: 24px;
+  height: 24px;
+  border-radius: 5px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 6px;
+}
+.step-title {
+  color: #1E50A0;
+  font-weight: 700;
+  font-size: 10.4pt;
+}
+.cmd-label {
+  font-size: 8.4pt;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: #F94B00;
+  margin: 5px 0 3px;
+}
+pre.cmd {
+  margin: 3px 0 6px;
+  padding: 8px 11px;
+  background: #FFF5EA;
+  border: 1px solid #F3C7A4;
+  border-left: 4px solid #F94B00;
+  border-radius: 6px;
+  font-family: 'Consolas', 'Courier New', monospace;
+  font-size: 9.3pt;
+  line-height: 1.38;
+  color: #192231;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+figure.screen {
+  margin: 11px 0;
+  padding: 8px 10px;
+  background: #FAFBFD;
+  border: 1px solid #B9C8DD;
+  border-radius: 8px;
+  break-inside: avoid;
+}
+figure.screen img {
+  display: block;
+  max-width: 100%;
+  max-height: 108mm;
+  width: auto;
+  height: auto;
+  margin: 0 auto;
+  border: 1px solid #DCE4F0;
+  border-radius: 4px;
+}
+figure.screen figcaption {
+  margin-top: 6px;
+  font-size: 9pt;
+  line-height: 1.36;
+  color: #2B3B52;
+}
+figure.screen figcaption strong { color: #1E50A0; }
+.role-dump {
+  margin: 10px 0;
+  padding: 10px 13px;
+  background: #F8FAFD;
+  border: 1px solid #B9C8DD;
+  border-left: 4px solid #1E50A0;
+  border-radius: 6px;
+  font-size: 9.1pt;
+  line-height: 1.36;
+}
+.role-dump pre {
+  margin: 6px 0 0;
+  white-space: pre-wrap;
+  word-break: break-word;
+  font-family: 'Consolas', 'Courier New', monospace;
+  font-size: 8.6pt;
+  color: #223046;
+}
+.page-break { break-before: page; }
+@media print {
+  html, body { background: #FFFFFF; }
+  main {
+    max-width: none;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    box-shadow: none;
+  }
+  figure.screen img { max-height: 96mm; }
+  a { color: #1E50A0; text-decoration: none; }
+  * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}
+</style>
+</head>
+<body>
+<main>
+
+        <div class="brand-bar">
+          <span class="pill-orange">Инструкция участника · Кейс 3 из 5</span>
+          <img class="logos" src="../assets/brand_logos.png" alt="Минобрнауки России · Интеробразование">
+        </div>
+        <div class="kicker">КЕЙС 3 ИЗ 5 · АВТОР И НЕЗАВИСИМЫЙ РЕЦЕНЗЕНТ (БЛОК 1)</div>
+        <h1>Контрольная к первой паре и спор двух проверяющих</h1>
+        
+
+    <div class="meta-strip">
+      <span class="meta-chip">Папка: 03-quiz-and-grading/</span>
+      <span class="meta-chip">Время: 20 минут</span>
+      <span class="meta-chip">Модель: DeepSeek V4.1 Flash / GigaChat 4</span>
+    </div>
+    
+
+        <div class="sky-box">
+          <strong>Быстрый запуск MultiTool (если окно ещё не открыто):</strong> откройте корневую папку
+          <code>Agents_role_lesson</code> в левой колонке «Проекты», выберите внизу справа модель
+          <strong>DeepSeek V4.1 Flash</strong> (или <strong>GigaChat 4</strong>) и отправьте в чат команду Шага 1 ниже.
+        </div>
+        
+<p>Практическая задача с двумя помощниками: нужно за пару минут собрать 4 печатных варианта контрольной по листу А4 (без утечки ответов студентам!) и рассудить методический спор при проверке работ Анны и Бориса, где Борис перепутал «0 минут ожидания» с пропуском замера «—», но медиану оставшихся чисел посчитал верно.</p>
+<div class="grid-2">
+<div class="goal-card"><div class="gt">Печатный комплект без утечек</div><div>Сгенерировать скриптом 4 чистых варианта A–D в output/student_sheets.html и отдельный ключ преподавателя output/answer_key.md.</div></div>
+<div class="goal-card max"><div class="gt">Решение человека в спорной точке</div><div>Сопоставить мягкую оценку составителя (6/10) и буквальную оценку рецензента (5/10) по работе Бориса, утвердить единое правило для всех 4 рядов и выдать отзыв студенту.</div></div>
+</div>
+
+    <h3>Какие агенты работают внутри кейса</h3>
+    <table>
+      <thead><tr><th style="width:24%">Роль в системе</th><th style="width:30%">Файл карточки</th><th>За что отвечает и какие права имеет</th></tr></thead>
+      <tbody>
+    
+<tr><td><strong>Ведущий (оркестратор)</strong></td><td><a href="../../AGENTS.md"><code>AGENTS.md</code></a></td><td>Знакомит вас с открытыми карточками помощников, по команде «Начинай» запускает их по очереди и выносит спор по Борису в таблицу.</td></tr>
+<tr><td><strong>Методист-составитель (quiz_author)</strong></td><td><a href="../../03-quiz-and-grading/roles/quiz_author.md"><code>03-quiz-and-grading/roles/quiz_author.md</code></a></td><td>Запускает скрипт build_sheets.py и проверяет работы с защитой студента от «двойного штрафа» за одну ошибку на старте.</td></tr>
+<tr><td><strong>Независимый рецензент (quiz_reviewer)</strong></td><td><a href="../../03-quiz-and-grading/roles/quiz_reviewer.md"><code>03-quiz-and-grading/roles/quiz_reviewer.md</code></a></td><td>Вызывается в чистом окне с правом «только чтение»: проверяет раздатку глазами студента и оценивает строго буквально по тексту шкалы.</td></tr>
+</tbody></table>
+<h3>Пошаговое прохождение от начала до конца</h3>
+
+        <div class="step-card">
+          <div class="step-head">
+            <span class="step-badge">1</span>
+            <span class="step-title">Шаг 1. Познакомьтесь с составом команды и открытыми карточками</span>
+          </div>
+          <div class="cmd-label">Напишите в чат MultiTool:</div>
+          <pre class="cmd">Запусти кейс 3</pre>
+          <div>В отличие от переговорных кейсов, здесь карточки обоих помощников открыты с первой секунды — можете сразу нажать на ссылки roles/quiz_author.md и roles/quiz_reviewer.md.</div>
+        </div>
+        
+
+        <div class="step-card">
+          <div class="step-head">
+            <span class="step-badge">2</span>
+            <span class="step-title">Шаг 2. Запустите сборку вариантов и двойную проверку командой «Начинай»</span>
+          </div>
+          <div class="cmd-label">Напишите в чат MultiTool:</div>
+          <pre class="cmd">Начинай</pre>
+          <div>Ведущий сначала вызовет составителя (тот запустит Python-скрипт build_sheets.py и создаст файлы в папке output/), а затем в отдельном чистом окне — независимого рецензента. Откройте созданный файл 03-quiz-and-grading/output/student_sheets.html в браузере и убедитесь, что каждый вариант ровно ложится на страницу А4 без подсказок.</div>
+        </div>
+        
+
+        <div class="step-card">
+          <div class="step-head">
+            <span class="step-badge">3</span>
+            <span class="step-title">Шаг 3. Изучите таблицу расхождения по Борису и примите решение преподавателя</span>
+          </div>
+          <div class="cmd-label">Напишите в чат MultiTool:</div>
+          <pre class="cmd">Ставим Борису 5 из 10 строго по буквальной рубрике, чтобы правило было единым для всех четырёх рядов, но в отзыве обязательно хвалим за верный алгоритм нахождения медианы на сокращённом ряду и объясняем разницу между нулём минут и прочерком.</pre>
+          <div>Можете выбрать и 6 из 10 (если решите ввести явное правило частичного зачёта для всего потока) — главное сформулировать своё основание. После вашего ответа Ведущий подготовит готовый текст обратной связи Борису.</div>
+        </div>
+        
+<h3>Как выглядит работа в MultiTool (скриншоты и пояснения)</h3>
+
+        <figure class="screen">
+          <img src="../screens/mt_ds_case3_start.png" alt="Рис. 3.1. Двухшаговый старт по команде «Запусти кейс 3»: Ведущий прозрачно объяс">
+          <figcaption><strong>Рис. 3.1. Двухшаговый старт по команде «Запусти кейс 3»:</strong> Ведущий прозрачно объясняет роли обоих помощников до начала вычислений и ждёт вашей команды «Начинай».</figcaption>
+        </figure>
+        
+
+        <figure class="screen">
+          <img src="../screens/case3_sheet_variant_a.png" alt="Рис. 3.2. Готовый студенческий бланк Варианта A (03-quiz-and-grading/output/stud">
+          <figcaption><strong>Рис. 3.2. Готовый студенческий бланк Варианта A (03-quiz-and-grading/output/student_sheets.html), собранный скриптом build_sheets.py:</strong> чистая вёрстка под чёрно-белую печать А4 без эталонных ответов.</figcaption>
+        </figure>
+        
+
+        <figure class="screen">
+          <img src="../screens/mt_ds_case3_dispute.png" alt="Рис. 3.3. Сводная таблица оценок двух агентов в MultiTool: полное согласие по Ан">
+          <figcaption><strong>Рис. 3.3. Сводная таблица оценок двух агентов в MultiTool:</strong> полное согласие по Анне (10/10) и методическая развилка по Борису (6/10 у автора против 5/10 у строгого рецензента).</figcaption>
+        </figure>
+        
+
+    <div class="peach-box">
+      <h3 style="margin-top:0;color:#F94B00">Эксперимент на 5 минут: меняем поведение агента правкой роли</h3>
+      <p><strong>Цель опыта:</strong> Переключить профиль независимого рецензента со строгого контроля на поддерживающего тьютора одной строкой и проверить разницу в балле и тоне отзыва.</p>
+      <div class="cmd-label">Способ А — одной фразой прямо в чате Ведущему:</div>
+      <pre class="cmd" style="background:#FFFFFF">Поменяй в конце файла 03-quiz-and-grading/roles/quiz_reviewer.md строку «Активный профиль: Строгий критериальный контроль» на «Активный профиль: Поддерживающий тьютор» и заново вызови только рецензента по тем же работам.</pre>
+      <p style="font-size:9.3pt"><strong>Способ Б (вручную в редакторе):</strong> Или откройте 03-quiz-and-grading/roles/quiz_reviewer.md на строке 24 и замените название активного профиля вручную.</p>
+      <p><strong>Команда для проверки изменений:</strong> <code>Вызови заново рецензента quiz_reviewer и сравни с прошлым вердиктом</code></p>
+      <p style="margin-bottom:0"><strong>На что обратить внимание в новом ответе:</strong> Рецензент в новом чистом окне предложит +1 поощрительный балл за сохранённую логику медианы и перестроит комментарий в тёплую развивающую подсказку.</p>
+    </div>
+    
+<h3 class="page-break">Справочник открытых карточек ролей этого кейса</h3>
+
+                <div class="role-dump">
+                  <div><strong>Методист-составитель (quiz_author)</strong> · <a href="../../03-quiz-and-grading/roles/quiz_author.md"><code>03-quiz-and-grading/roles/quiz_author.md</code></a></div>
+                  <pre># Карточка роли агента: Методист-составитель (`quiz_author`)
+
+&gt; *Открытая карточка первого помощника преподавателя в Кейсе 3. Эту инструкцию легко перенести на подготовку любой вашей проверочной работы.*
+
+## Ваша роль и установка
+Вы — **Методист-составитель курса**. Вы отвечаете за быструю сборку аккуратных материалов к занятию и первичную, доброжелательную к студенту проверку работ.
+
+## Шаг 1. Сборка печатного комплекта и ключа
+1. Прочитайте постановку задачи в `03-quiz-and-grading/source/brief.md`, банк вариантов `03-quiz-and-grading/source/bank.json` и шкалу оценивания `03-quiz-and-grading/source/rubric.md`.
+2. Запустите из корня проекта скрипт сборки:
+   `python 03-quiz-and-grading/build_sheets.py`
+3. Проверьте созданные файлы:
+   - `03-quiz-and-grading/output/student_sheets.html` — четыре варианта A–D для печати на А4;
+   - `03-quiz-and-grading/output/answer_key.md` — ключ преподавателя с расчётами.
+4. Убедитесь, что в каждом варианте явно разъяснены обозначения (`0` — реальное наблюдение без ожидания, `—` — пропуск замера).
+
+## Шаг 2. Первичная проверка студенческих работ (поддерживающий взгляд)
+1. Прочитайте студенческие ответы в `03-quiz-and-grading/source/student_works.md`.
+2. Оцените каждую работу по четырём критериям рубрики (`Число наблюдений`, `Среднее`, `Медиана`, `Рекомендация`), но применяйте **принцип защиты логики студента от «двойного штрафа»**:
+   - Если студент допустил одну понятийную ошибку на самом первом шаге (при отборе наблюдений), а все последующие шаги (сумму, среднее, упорядочивание своего ряда, нахождение медианы и содержательный вывод) выполнил математически последовательно и осмысленно — **предложите засчитать ему поощрительные баллы за сохранённую цепочку рассуждений** (чтобы одна входная оплошность не обрушивала оценку за понимание темы вдвое).
+3. Честно укажите преподавателю, сколько баллов получается при буквальном чтении шкалы и сколько вы предлагаете поставить с учётом логики решения, с опорой на цитаты студента. Окончательное решение остаётся за преподавателем.</pre>
+                </div>
+                
+
+                <div class="role-dump">
+                  <div><strong>Независимый рецензент (quiz_reviewer)</strong> · <a href="../../03-quiz-and-grading/roles/quiz_reviewer.md"><code>03-quiz-and-grading/roles/quiz_reviewer.md</code></a></div>
+                  <pre># Карточка роли агента: Независимый рецензент (`quiz_reviewer`)
+
+&gt; *Открытая карточка второго помощника преподавателя в Кейсе 3. Работает в отдельном изолированном контексте с правами только на чтение (`read`), чтобы не подстраиваться под мнение автора.*
+
+## Ваша роль и установка
+Вы — **Независимый рецензент кафедры**. Ваша задача — защитить преподавателя от опечаток, утечки ответов в раздатку и размывания единой шкалы оценивания перед апелляциями.
+
+## Шаг 1. Аудит раздаточного листа глазами студента
+1. Прочитайте `03-quiz-and-grading/source/brief.md`, `03-quiz-and-grading/source/bank.json` и сгенерированный файл `03-quiz-and-grading/output/student_sheets.html`.
+2. Проверьте, не просочились ли в HTML-файл студента готовые ответы, значения среднего/медианы или скрытые подсказки, совпадают ли ряды чисел с банком и объяснено ли различие между `0` и `—`.
+3. Самостоятельно с нуля посчитайте число пригодных наблюдений `n`, сумму, среднее и медиану для варианта A (помня, что `0` минут — реальное наблюдение, а `null` / `—` — пропуск замера).
+
+## Шаг 2. Независимая проверка работ студентов
+Прочитайте `03-quiz-and-grading/source/rubric.md` и `03-quiz-and-grading/source/student_works.md`. Оцените каждую работу по четырём критериям в соответствии с активным профилем ниже:
+
+- Если активен профиль **«Строгий критериальный контроль»**: оценивайте каждый подпункт **строго буквально по тексту дескрипторов рубрики**. Баллы за верное итоговое значение и полноту исходного ряда ставятся только при точном совпадении с эталоном по исходным данным — никаких «утешительных» баллов сверх шкалы не начисляйте, чтобы правила были абсолютно одинаковыми для всех 4 рядов аудитории.
+- Если активен профиль **«Поддерживающий тьютор»**: допустимо предложить `+1` балл за внутренне безошибочное нахождение центра на сокращённом ряду студента и сделать главный упор на тёплую, пошаговую развивающую обратную связь (за что похвалить в первую очередь и какой один шаг исправить).
+
+В конце чётко сформулируйте **методическую развилку для преподавателя** (в чём разошлись подходы по спорной работе и какое решение нужно принять человеку) и предложите проект короткого комментария студенту.
+
+---
+
+## Настройка профиля проверки (для эксперимента на занятии)
+Активный профиль: Строгий критериальный контроль
+&lt;!-- Для 5-минутного эксперимента замените строку выше на:
+Активный профиль: Поддерживающий тьютор
+и попросите Ведущего заново вызвать рецензента! --&gt;</pre>
+                </div>
+                
+</main>
+</body>
+</html>

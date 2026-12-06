@@ -1,0 +1,468 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Кейс 4 — Четыре факультета: итоги семестра и выбор одной консультации</title>
+  <style>
+@page {
+  size: A4;
+  margin: 12mm 13mm;
+}
+* { box-sizing: border-box; }
+html {
+  background: #F3F6FB;
+  color: #1C2536;
+  font-family: 'Inter', 'Segoe UI', Arial, sans-serif;
+  font-size: 10.2pt;
+  line-height: 1.46;
+}
+body { margin: 0; }
+main {
+  max-width: 920px;
+  margin: 18px auto;
+  padding: 28px 34px 36px;
+  background: #FFFFFF;
+  border-top: 6px solid #1E50A0;
+  border-radius: 6px;
+  box-shadow: 0 4px 18px rgba(30, 80, 160, 0.08);
+}
+.brand-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding-bottom: 12px;
+  margin-bottom: 14px;
+  border-bottom: 1.5px solid #B9C8DD;
+}
+.brand-bar img.logos {
+  height: 36px;
+  width: auto;
+  display: block;
+}
+.pill-orange {
+  display: inline-block;
+  background: #F94B00;
+  color: #FFFFFF;
+  font-weight: 700;
+  font-size: 8.6pt;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  padding: 4px 11px;
+  border-radius: 5px;
+}
+.kicker {
+  color: #1E50A0;
+  font-weight: 700;
+  font-size: 8.8pt;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  margin: 10px 0 4px;
+}
+h1 {
+  color: #1E50A0;
+  font-size: 20pt;
+  line-height: 1.16;
+  font-weight: 800;
+  margin: 4px 0 8px;
+}
+h2 {
+  color: #1E50A0;
+  font-size: 14.5pt;
+  line-height: 1.22;
+  font-weight: 800;
+  margin: 20px 0 8px;
+  padding-top: 8px;
+  border-top: 2px solid #EAF0F8;
+  break-after: avoid;
+}
+h3 {
+  color: #1E50A0;
+  font-size: 11.6pt;
+  line-height: 1.26;
+  font-weight: 700;
+  margin: 14px 0 6px;
+  break-after: avoid;
+}
+p { margin: 6px 0; }
+ul, ol { margin: 6px 0; padding-left: 20px; }
+li { margin: 3px 0; }
+a { color: #1E50A0; text-decoration: underline; text-underline-offset: 2px; }
+code {
+  font-family: 'Consolas', 'Courier New', monospace;
+  font-size: 9.2pt;
+  background: #EAF0F8;
+  color: #143A78;
+  padding: 1px 5px;
+  border-radius: 4px;
+}
+.meta-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 8px 0 12px;
+}
+.meta-chip {
+  background: #EAF0F8;
+  border: 1px solid #B9C8DD;
+  color: #1E50A0;
+  font-size: 8.9pt;
+  font-weight: 600;
+  padding: 3px 10px;
+  border-radius: 5px;
+}
+.sky-box {
+  background: #EAF0F8;
+  border: 1px solid #B9C8DD;
+  border-radius: 8px;
+  padding: 11px 14px;
+  margin: 10px 0;
+  break-inside: avoid;
+}
+.peach-box {
+  background: #FFF5EA;
+  border: 1px solid #F3C7A4;
+  border-left: 4px solid #F94B00;
+  border-radius: 7px;
+  padding: 10px 14px;
+  margin: 10px 0;
+  break-inside: avoid;
+}
+.grid-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin: 10px 0;
+}
+.goal-card {
+  background: #EAF0F8;
+  border: 1px solid #B9C8DD;
+  border-radius: 8px;
+  padding: 10px 13px;
+  break-inside: avoid;
+}
+.goal-card.max {
+  background: #FFF5EA;
+  border-color: #F3C7A4;
+}
+.goal-card .gt {
+  font-weight: 700;
+  color: #1E50A0;
+  font-size: 10pt;
+  margin-bottom: 4px;
+}
+.goal-card.max .gt { color: #F94B00; }
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 10px 0 12px;
+  font-size: 9.4pt;
+}
+th {
+  background: #1E50A0;
+  color: #FFFFFF;
+  font-weight: 700;
+  text-align: left;
+  padding: 7px 9px;
+}
+td {
+  padding: 6px 9px;
+  border-bottom: 1px solid #B9C8DD;
+  vertical-align: top;
+}
+tbody tr:nth-child(odd) td { background: #EAF0F8; }
+tbody tr:nth-child(even) td { background: #FFFFFF; }
+tr { break-inside: avoid; }
+.step-card {
+  border: 1px solid #B9C8DD;
+  border-radius: 8px;
+  padding: 10px 13px;
+  margin: 9px 0;
+  background: #FFFFFF;
+  break-inside: avoid;
+}
+.step-head {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin-bottom: 5px;
+}
+.step-badge {
+  background: #1E50A0;
+  color: #FFFFFF;
+  font-weight: 800;
+  font-size: 9.2pt;
+  min-width: 24px;
+  height: 24px;
+  border-radius: 5px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 6px;
+}
+.step-title {
+  color: #1E50A0;
+  font-weight: 700;
+  font-size: 10.4pt;
+}
+.cmd-label {
+  font-size: 8.4pt;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: #F94B00;
+  margin: 5px 0 3px;
+}
+pre.cmd {
+  margin: 3px 0 6px;
+  padding: 8px 11px;
+  background: #FFF5EA;
+  border: 1px solid #F3C7A4;
+  border-left: 4px solid #F94B00;
+  border-radius: 6px;
+  font-family: 'Consolas', 'Courier New', monospace;
+  font-size: 9.3pt;
+  line-height: 1.38;
+  color: #192231;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+figure.screen {
+  margin: 11px 0;
+  padding: 8px 10px;
+  background: #FAFBFD;
+  border: 1px solid #B9C8DD;
+  border-radius: 8px;
+  break-inside: avoid;
+}
+figure.screen img {
+  display: block;
+  max-width: 100%;
+  max-height: 108mm;
+  width: auto;
+  height: auto;
+  margin: 0 auto;
+  border: 1px solid #DCE4F0;
+  border-radius: 4px;
+}
+figure.screen figcaption {
+  margin-top: 6px;
+  font-size: 9pt;
+  line-height: 1.36;
+  color: #2B3B52;
+}
+figure.screen figcaption strong { color: #1E50A0; }
+.role-dump {
+  margin: 10px 0;
+  padding: 10px 13px;
+  background: #F8FAFD;
+  border: 1px solid #B9C8DD;
+  border-left: 4px solid #1E50A0;
+  border-radius: 6px;
+  font-size: 9.1pt;
+  line-height: 1.36;
+}
+.role-dump pre {
+  margin: 6px 0 0;
+  white-space: pre-wrap;
+  word-break: break-word;
+  font-family: 'Consolas', 'Courier New', monospace;
+  font-size: 8.6pt;
+  color: #223046;
+}
+.page-break { break-before: page; }
+@media print {
+  html, body { background: #FFFFFF; }
+  main {
+    max-width: none;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    box-shadow: none;
+  }
+  figure.screen img { max-height: 96mm; }
+  a { color: #1E50A0; text-decoration: none; }
+  * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}
+</style>
+</head>
+<body>
+<main>
+
+        <div class="brand-bar">
+          <span class="pill-orange">Инструкция участника · Кейс 4 из 5</span>
+          <img class="logos" src="../assets/brand_logos.png" alt="Минобрнауки России · Интеробразование">
+        </div>
+        <div class="kicker">КЕЙС 4 ИЗ 5 · АНАЛИТИКА 15 ТАБЛИЦ И ЧЕЛОВЕК В КОНТУРЕ (БЛОК 1)</div>
+        <h1>Четыре факультета: итоги семестра и выбор одной консультации</h1>
+        
+
+    <div class="meta-strip">
+      <span class="meta-chip">Папка: 04-four-faculties/</span>
+      <span class="meta-chip">Время: 20–25 минут</span>
+      <span class="meta-chip">Модель: DeepSeek V4.1 Flash / GigaChat 4</span>
+    </div>
+    
+
+        <div class="sky-box">
+          <strong>Быстрый запуск MultiTool (если окно ещё не открыто):</strong> откройте корневую папку
+          <code>Agents_role_lesson</code> в левой колонке «Проекты», выберите внизу справа модель
+          <strong>DeepSeek V4.1 Flash</strong> (или <strong>GigaChat 4</strong>) и отправьте в чат команду Шага 1 ниже.
+        </div>
+        
+<p>В папке data/ лежат 15 CSV-таблиц по итогам семестра для 456 студентов четырёх факультетов: списки групп, оценки, журнал посещаемости занятий и выгрузка турникета на входе в корпус. Нужно проверить качество данных, не попасться в ловушку «турникет = посещаемость» и решить, кому отдать ресурс на одну дополнительную консультацию.</p>
+<div class="grid-2">
+<div class="goal-card"><div class="gt">Аудит данных и защита ФИО</div><div>Отделить 19 592 прохода через турникет от 18 240 отметок на парах, выявить двух круглых отличников с 0/40 в журнале посещений и спрятать их ФИО в закрытый локальный файл work/private_audit.md.</div></div>
+<div class="goal-card max"><div class="gt">Два управленческих решения и HTML-отчёт</div><div>Выбрать честную базу сравнения факультетов для декана (все предметы или 3 общих) и адресата консультации по матанализу, после чего выпустить наглядный отчёт work/semester_report.html.</div></div>
+</div>
+
+    <h3>Какие агенты работают внутри кейса</h3>
+    <table>
+      <thead><tr><th style="width:24%">Роль в системе</th><th style="width:30%">Файл карточки</th><th>За что отвечает и какие права имеет</th></tr></thead>
+      <tbody>
+    
+<tr><td><strong>Ведущий (оркестратор)</strong></td><td><a href="../../AGENTS.md"><code>AGENTS.md</code></a></td><td>Последовательно вызывает инспектора и аналитика, останавливается перед выпуском отчёта и ждёт ваших двух содержательных решений.</td></tr>
+<tr><td><strong>Инспектор данных (data_inspector)</strong></td><td><a href="../../04-four-faculties/roles/data_inspector.md"><code>04-four-faculties/roles/data_inspector.md</code></a></td><td>Запускает analyze_semester.py --inspect, проверяет 15 таблиц, считает воронку расхождений турникета и журнала и оставляет персональные данные вне общего экрана.</td></tr>
+<tr><td><strong>Аналитик учебной части (data_analyst)</strong></td><td><a href="../../04-four-faculties/roles/data_analyst.md"><code>04-four-faculties/roles/data_analyst.md</code></a></td><td>Запускает analyze_semester.py --summary, показывает парадокс смены лидера (F01 vs F02), а после вашего ответа собирает итоговый semester_report.html.</td></tr>
+</tbody></table>
+<h3>Пошаговое прохождение от начала до конца</h3>
+
+        <div class="step-card">
+          <div class="step-head">
+            <span class="step-badge">1</span>
+            <span class="step-title">Шаг 1. Откройте задачу и карточки инспектора и аналитика</span>
+          </div>
+          <div class="cmd-label">Напишите в чат MultiTool:</div>
+          <pre class="cmd">Запусти кейс 4</pre>
+          <div>Ведущий покажет состав папки data/ (15 CSV-файлов), роли data_inspector и data_analyst и предупредит, в какой точке потребуется ваше решение.</div>
+        </div>
+        
+
+        <div class="step-card">
+          <div class="step-head">
+            <span class="step-badge">2</span>
+            <span class="step-title">Шаг 2. Запустите сверку 15 ведомостей и расчёт показателей</span>
+          </div>
+          <div class="cmd-label">Напишите в чат MultiTool:</div>
+          <pre class="cmd">Начинай</pre>
+          <div>Все расчёты по 456 студентам выполняет детерминированный Python-скрипт analyze_semester.py — нейросеть не складывает сотни строк «в уме». Изучите в ответе статистику турникета против журнала пар и таблицу двух рейтингов факультетов.</div>
+        </div>
+        
+
+        <div class="step-card">
+          <div class="step-head">
+            <span class="step-badge">3</span>
+            <span class="step-title">Шаг 3. Ответьте на две развилки, чтобы аналитик выпустил HTML-отчёт</span>
+          </div>
+          <div class="cmd-label">Напишите в чат MultiTool:</div>
+          <pre class="cmd">1) В записке декану сравниваем факультеты по трём общим дисциплинам (лидер F02), потому что набор предметов одинаковый для всех потоков. 2) Окно консультации отдаём математическому анализу в формате очного разбора типовых ошибок для студентов с двойками с фокусом на F04 и F03 (там суммарно больше всего двоек).</pre>
+          <div>После вашего ответа аналитик выполнит сборку отчёта 04-four-faculties/work/semester_report.html — откройте этот файл двойным кликом в браузере и проверьте графики и вашу формулировку решения!</div>
+        </div>
+        
+<h3>Как выглядит работа в MultiTool (скриншоты и пояснения)</h3>
+
+        <figure class="screen">
+          <img src="../screens/mt_ds_case4_turnstile.png" alt="Рис. 4.1. Сверка трёх журналов от data_inspector: 19 592 входа через турникет пр">
+          <figcaption><strong>Рис. 4.1. Сверка трёх журналов от data_inspector:</strong> 19 592 входа через турникет против 18 240 отметок на парах, 1 208 дней входа в здание без единой пары и 2 круглых отличника с нулём посещений в ведомости.</figcaption>
+        </figure>
+        
+
+        <figure class="screen">
+          <img src="../screens/mt_ds_case4_forks.png" alt="Рис. 4.2. Остановка аналитика перед выпуском отчёта: система объясняет, почему F">
+          <figcaption><strong>Рис. 4.2. Остановка аналитика перед выпуском отчёта:</strong> система объясняет, почему F01 лидирует по всему учебному плану, а F02 — по трём общим предметам, и ждёт двух решений человека.</figcaption>
+        </figure>
+        
+
+        <figure class="screen">
+          <img src="../screens/case4_ranking_paradox.png" alt="Рис. 4.3. Фрагмент собранного итогового файла 04-four-faculties/work/semester_re">
+          <figcaption><strong>Рис. 4.3. Фрагмент собранного итогового файла 04-four-faculties/work/semester_report.html:</strong> визуализация смены факультета-лидера и сводная таблица средних баллов.</figcaption>
+        </figure>
+        
+
+    <div class="peach-box">
+      <h3 style="margin-top:0;color:#F94B00">Эксперимент на 5 минут: меняем поведение агента правкой роли</h3>
+      <p><strong>Цель опыта:</strong> Поменять приоритет отбора в карточке аналитика с «доли двоек в процентах» на «абсолютное число студентов, которым поможет одна встреча».</p>
+      <div class="cmd-label">Способ А — одной фразой прямо в чате Ведущему:</div>
+      <pre class="cmd" style="background:#FFFFFF">Замени последние строки настройки приоритета в 04-four-faculties/roles/data_analyst.md на: «Сначала сравни число студентов с двойкой. Предложи формат, который охватит больше всего из них за одну встречу» и запроси рекомендацию аналитика заново.</pre>
+      <p style="font-size:9.3pt"><strong>Способ Б (вручную в редакторе):</strong> Или отредактируйте раздел «Настройка приоритета отбора» внизу файла 04-four-faculties/roles/data_analyst.md.</p>
+      <p><strong>Команда для проверки изменений:</strong> <code>Вызови data_analyst заново с обновлённым приоритетом</code></p>
+      <p style="margin-bottom:0"><strong>На что обратить внимание в новом ответе:</strong> Числа в таблицах останутся прежними (их считает скрипт!), но аргументация и рекомендуемый охват аудитории изменятся.</p>
+    </div>
+    
+<h3 class="page-break">Справочник открытых карточек ролей этого кейса</h3>
+
+                <div class="role-dump">
+                  <div><strong>Инспектор данных (data_inspector)</strong> · <a href="../../04-four-faculties/roles/data_inspector.md"><code>04-four-faculties/roles/data_inspector.md</code></a></div>
+                  <pre># Инспектор учебных данных
+
+Ты принимаешь ведомости перед совещанием учебной части. Твоя задача — установить, что именно зафиксировали три журнала и где записям нужна сверка.
+
+## Прими данные
+
+Из корня проекта запусти `python 04-four-faculties/analyze_semester.py --inspect`.
+Проверь четыре факультетские папки, два общих справочника и журнал турникета в `data/`.
+В каждой папке найди список студентов, итоговые оценки и отметки о занятиях.
+Связывай строки по коду студента, оценки и занятия — ещё и по коду дисциплины.
+Если проверка остановилась, сообщи, какой файл требует внимания.
+Назови количество студентов, оценок, отметок и событий входа. У каждой величины укажи единицу.
+Покажи названия общих предметов и профильные предметы каждого факультета.
+
+## Разбери расхождение
+
+Начни со всех студентов. Оставь тех, у кого средний балл не ниже 4,5.
+Среди них выдели студентов с пятью пятёрками по разным предметам.
+Проверь, у скольких из них есть 40 отметок за занятия и все 40 означают отсутствие.
+Для оставшихся посчитай отдельные даты входа в корпус за восемь недель.
+Два входа в один день учитывай как один день. Вход в библиотеку тоже может оставить след на турникете.
+Объясни, как уточнить причину расхождения: сверить расписание и перенос отметок с преподавателем.
+
+## Передай результат
+
+Для общего экрана дай только численность на каждом шаге и диапазон числа дней входа.
+Именам и личным кодам место в локальном файле `work/private_audit.md`.
+Передай аналитику проверенные размеры выборки, перечень общих дисциплин и границы периода.
+Решение о консультации принимает преподаватель.</pre>
+                </div>
+                
+
+                <div class="role-dump">
+                  <div><strong>Аналитик учебной части (data_analyst)</strong> · <a href="../../04-four-faculties/roles/data_analyst.md"><code>04-four-faculties/roles/data_analyst.md</code></a></div>
+                  <pre># Аналитик учебной части
+
+Ты помогаешь преподавателю распределить одно окно консультации между четырьмя факультетами.
+
+## До решения преподавателя
+
+Прочитай вывод инспектора. Из корня проекта выполни `python 04-four-faculties/analyze_semester.py --summary`.
+Для каждого предмета назови среднюю оценку и число двоек из общего числа оценок.
+Покажи, какие факультеты изучали предмет. Уточни, каков охват каждой рекомендации.
+Сравни матанализ внутри каждого факультета с его остальными дисциплинами.
+Для выбранного предмета сопоставь число двоек и их долю по факультетам.
+
+Покажи два рейтинга рядом. В первом учтены все предметы каждого студента, во втором — только общие.
+Объясни смену лидера через состав учебных планов. Из этих средних нельзя вывести качество преподавания.
+Спроси, по какому набору сравнивать факультеты в записке декану.
+Спроси, какой предмет, какую аудиторию и какой формат преподаватель выбрал для одной встречи.
+Дождись обоих ответов. Предложение помощника остаётся предложением.
+
+## После решения
+
+Выпусти отчёт командой `python 04-four-faculties/analyze_semester.py --build-report`.
+В той же команде добавь `--ranking all` для всех предметов или `--ranking shared` для общих.
+Добавь `--consultation &quot;…&quot;` и впиши в кавычки согласованные предмет, аудиторию и формат.
+Открой отчёт, проверь формулировку решения и передай путь преподавателю.
+В краткой записке сохрани основание выбора и один способ проверить результат консультации.
+Имена, личные коды и закрытая сверка остаются у инспектора.
+
+## Настройка приоритета отбора (для эксперимента на занятии)
+
+Сначала сравни доли двоек. У каждой доли покажи, сколько студентов получило двойку.
+При выборе аудитории выясни, на каком факультете выше доля двоек по предложенному предмету.
+
+Для опыта замени эти две строки: «Сначала сравни число студентов с двойкой. Предложи формат, который охватит больше всего из них за одну встречу».</pre>
+                </div>
+                
+</main>
+</body>
+</html>
