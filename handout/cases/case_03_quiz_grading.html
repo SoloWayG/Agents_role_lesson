@@ -294,13 +294,12 @@ figure.screen figcaption strong { color: #1E50A0; }
           <span class="pill-orange">Инструкция участника · Кейс 3 из 5</span>
           <img class="logos" src="../assets/brand_logos.png" alt="Минобрнауки России · Интеробразование">
         </div>
-        <div class="kicker">КЕЙС 3 ИЗ 5 · АВТОР И НЕЗАВИСИМЫЙ РЕЦЕНЗЕНТ (БЛОК 1)</div>
+        <div class="kicker">КЕЙС 3 ИЗ 5 · АВТОР И НЕЗАВИСИМЫЙ РЕЦЕНЗЕНТ</div>
         <h1>Контрольная к первой паре и спор двух проверяющих</h1>
         
 
     <div class="meta-strip">
-      <span class="meta-chip">Папка: 03-quiz-and-grading/</span>
-      <span class="meta-chip">Время: 20 минут</span>
+      <a class="meta-chip" href="https://github.com/SoloWayG/Agents_role_lesson/tree/main/03-quiz-and-grading">Папка в проекте: 03-quiz-and-grading/</a>
       <span class="meta-chip">Модель: DeepSeek V4.1 Flash / GigaChat 4</span>
     </div>
     
@@ -311,89 +310,89 @@ figure.screen figcaption strong { color: #1E50A0; }
           <strong>DeepSeek V4.1 Flash</strong> (или <strong>GigaChat 4</strong>) и отправьте в чат команду Шага 1 ниже.
         </div>
         
-<p>Практическая задача с двумя помощниками: нужно за пару минут собрать 4 печатных варианта контрольной по листу А4 (без утечки ответов студентам!) и рассудить методический спор при проверке работ Анны и Бориса, где Борис перепутал «0 минут ожидания» с пропуском замера «—», но медиану оставшихся чисел посчитал верно.</p>
+<p>Практическая задача с двумя помощниками: нужно подготовить 4 печатных варианта контрольной по одной странице А4 (без утечки ответов в студенческий файл) и рассудить расхождение двух проверяющих по работе студента Бориса, который перепутал «0 минут ожидания» с пропуском замера «—», но медиану оставшихся чисел посчитал верно.</p>
 <div class="grid-2">
 <div class="goal-card"><div class="gt">Печатный комплект без утечек</div><div>Сгенерировать скриптом 4 чистых варианта A–D в output/student_sheets.html и отдельный ключ преподавателя output/answer_key.md.</div></div>
-<div class="goal-card max"><div class="gt">Решение человека в спорной точке</div><div>Сопоставить мягкую оценку составителя (6/10) и буквальную оценку рецензента (5/10) по работе Бориса, утвердить единое правило для всех 4 рядов и выдать отзыв студенту.</div></div>
+<div class="goal-card max"><div class="gt">Решение человека в спорной точке</div><div>Сопоставить мягкую оценку составителя (6/10) и буквальную оценку рецензента (5/10) по работе Бориса, выбрать единое правило для всей группы и подготовить отзыв студенту.</div></div>
 </div>
 
     <h3>Какие агенты работают внутри кейса</h3>
     <table>
-      <thead><tr><th style="width:24%">Роль в системе</th><th style="width:30%">Файл карточки</th><th>За что отвечает и какие права имеет</th></tr></thead>
+      <thead><tr><th style="width:24%">Роль в системе</th><th style="width:30%">Файл карточки (GitHub)</th><th>За что отвечает и какие права имеет</th></tr></thead>
       <tbody>
     
-<tr><td><strong>Ведущий (оркестратор)</strong></td><td><a href="../../AGENTS.md"><code>AGENTS.md</code></a></td><td>Знакомит вас с открытыми карточками помощников, по команде «Начинай» запускает их по очереди и выносит спор по Борису в таблицу.</td></tr>
-<tr><td><strong>Методист-составитель (quiz_author)</strong></td><td><a href="../../03-quiz-and-grading/roles/quiz_author.md"><code>03-quiz-and-grading/roles/quiz_author.md</code></a></td><td>Запускает скрипт build_sheets.py и проверяет работы с защитой студента от «двойного штрафа» за одну ошибку на старте.</td></tr>
-<tr><td><strong>Независимый рецензент (quiz_reviewer)</strong></td><td><a href="../../03-quiz-and-grading/roles/quiz_reviewer.md"><code>03-quiz-and-grading/roles/quiz_reviewer.md</code></a></td><td>Вызывается в чистом окне с правом «только чтение»: проверяет раздатку глазами студента и оценивает строго буквально по тексту шкалы.</td></tr>
+<tr><td><strong>Ведущий (оркестратор)</strong></td><td><a href="https://github.com/SoloWayG/Agents_role_lesson/blob/main/AGENTS.md"><code>AGENTS.md</code></a></td><td>Показывает открытые карточки обоих помощников, по команде «Начинай» запускает их по очереди и сводит расхождение по Борису в таблицу.</td></tr>
+<tr><td><strong>Методист-составитель (quiz_author)</strong></td><td><a href="https://github.com/SoloWayG/Agents_role_lesson/blob/main/03-quiz-and-grading/roles/quiz_author.md"><code>03-quiz-and-grading/roles/quiz_author.md</code></a></td><td>Запускает скрипт build_sheets.py и проверяет работы с защитой студента от «двойного штрафа» за одну ошибку на старте.</td></tr>
+<tr><td><strong>Независимый рецензент (quiz_reviewer)</strong></td><td><a href="https://github.com/SoloWayG/Agents_role_lesson/blob/main/03-quiz-and-grading/roles/quiz_reviewer.md"><code>03-quiz-and-grading/roles/quiz_reviewer.md</code></a></td><td>Вызывается в чистом окне с правом «только чтение»: проверяет раздатку глазами студента и оценивает строго буквально по тексту шкалы.</td></tr>
 </tbody></table>
 <h3>Пошаговое прохождение от начала до конца</h3>
 
         <div class="step-card">
           <div class="step-head">
             <span class="step-badge">1</span>
-            <span class="step-title">Шаг 1. Познакомьтесь с составом команды и открытыми карточками</span>
+            <span class="step-title">Шаг 1. Запустите Кейс 3 в чате и посмотрите роли помощников</span>
           </div>
           <div class="cmd-label">Напишите в чат MultiTool:</div>
           <pre class="cmd">Запусти кейс 3</pre>
-          <div>В отличие от переговорных кейсов, здесь карточки обоих помощников открыты с первой секунды — можете сразу нажать на ссылки roles/quiz_author.md и roles/quiz_reviewer.md.</div>
+          <div>В практических кейсах 3–5 карточки всех агентов открыты с самого начала — можете сразу нажать на ссылки roles/quiz_author.md и roles/quiz_reviewer.md в ответе Ведущего.</div>
         </div>
         
 
         <div class="step-card">
           <div class="step-head">
             <span class="step-badge">2</span>
-            <span class="step-title">Шаг 2. Запустите сборку вариантов и двойную проверку командой «Начинай»</span>
+            <span class="step-title">Шаг 2. Отправьте команду «Начинай» для сборки вариантов и двойной проверки</span>
           </div>
           <div class="cmd-label">Напишите в чат MultiTool:</div>
           <pre class="cmd">Начинай</pre>
-          <div>Ведущий сначала вызовет составителя (тот запустит Python-скрипт build_sheets.py и создаст файлы в папке output/), а затем в отдельном чистом окне — независимого рецензента. Откройте созданный файл 03-quiz-and-grading/output/student_sheets.html в браузере и убедитесь, что каждый вариант ровно ложится на страницу А4 без подсказок.</div>
+          <div>Ведущий вызовет составителя (тот запустит Python-скрипт build_sheets.py и создаст файлы в папке output/), а затем в отдельном чистом окне — независимого рецензента. Откройте созданный файл 03-quiz-and-grading/output/student_sheets.html в браузере: каждый вариант занимает ровно лист А4 и не содержит ответов.</div>
         </div>
         
 
         <div class="step-card">
           <div class="step-head">
             <span class="step-badge">3</span>
-            <span class="step-title">Шаг 3. Изучите таблицу расхождения по Борису и примите решение преподавателя</span>
+            <span class="step-title">Шаг 3. Сравните две оценки работы Бориса и напишите своё решение</span>
           </div>
           <div class="cmd-label">Напишите в чат MultiTool:</div>
-          <pre class="cmd">Ставим Борису 5 из 10 строго по буквальной рубрике, чтобы правило было единым для всех четырёх рядов, но в отзыве обязательно хвалим за верный алгоритм нахождения медианы на сокращённом ряду и объясняем разницу между нулём минут и прочерком.</pre>
-          <div>Можете выбрать и 6 из 10 (если решите ввести явное правило частичного зачёта для всего потока) — главное сформулировать своё основание. После вашего ответа Ведущий подготовит готовый текст обратной связи Борису.</div>
+          <pre class="cmd">Ставим Борису 5 из 10 строго по буквальной рубрике, чтобы правило было одинаковым для всех четырёх рядов, но в отзыве обязательно хвалим за верный расчёт медианы на сокращённом ряду и объясняем разницу между нулём минут и прочерком.</pre>
+          <div>Вы вправе выбрать и 6 из 10 (если вводите единое правило частичного зачёта для всей группы). После вашего ответа Ведущий сформирует готовый комментарий для студента.</div>
         </div>
         
 <h3>Как выглядит работа в MultiTool (скриншоты и пояснения)</h3>
 
         <figure class="screen">
-          <img src="../screens/mt_ds_case3_start.png" alt="Рис. 3.1. Двухшаговый старт по команде «Запусти кейс 3»: Ведущий прозрачно объяс">
-          <figcaption><strong>Рис. 3.1. Двухшаговый старт по команде «Запусти кейс 3»:</strong> Ведущий прозрачно объясняет роли обоих помощников до начала вычислений и ждёт вашей команды «Начинай».</figcaption>
+          <img src="../screens/mt_ds_case3_start.png" alt="Рис. 3.1. Экран после команды «Запусти кейс 3»: Ведущий описывает обязанности об">
+          <figcaption><strong>Рис. 3.1. Экран после команды «Запусти кейс 3»:</strong> Ведущий описывает обязанности обоих помощников и ждёт вашей команды «Начинай».</figcaption>
         </figure>
         
 
         <figure class="screen">
-          <img src="../screens/case3_sheet_variant_a.png" alt="Рис. 3.2. Готовый студенческий бланк Варианта A (03-quiz-and-grading/output/stud">
-          <figcaption><strong>Рис. 3.2. Готовый студенческий бланк Варианта A (03-quiz-and-grading/output/student_sheets.html), собранный скриптом build_sheets.py:</strong> чистая вёрстка под чёрно-белую печать А4 без эталонных ответов.</figcaption>
+          <img src="../screens/case3_sheet_variant_a.png" alt="Рис. 3.2. Студенческий бланк Варианта A (03-quiz-and-grading/output/student_shee">
+          <figcaption>Рис. 3.2. Студенческий бланк Варианта A (03-quiz-and-grading/output/student_sheets.html), созданный скриптом build_sheets.py для чёрно-белой печати А4.</figcaption>
         </figure>
         
 
         <figure class="screen">
-          <img src="../screens/mt_ds_case3_dispute.png" alt="Рис. 3.3. Сводная таблица оценок двух агентов в MultiTool: полное согласие по Ан">
-          <figcaption><strong>Рис. 3.3. Сводная таблица оценок двух агентов в MultiTool:</strong> полное согласие по Анне (10/10) и методическая развилка по Борису (6/10 у автора против 5/10 у строгого рецензента).</figcaption>
+          <img src="../screens/mt_ds_case3_dispute.png" alt="Рис. 3.3. Сводная таблица оценок двух агентов в MultiTool: совпадение по Анне (1">
+          <figcaption><strong>Рис. 3.3. Сводная таблица оценок двух агентов в MultiTool:</strong> совпадение по Анне (10/10) и спор по работе Бориса (6/10 против 5/10).</figcaption>
         </figure>
         
 
     <div class="peach-box">
-      <h3 style="margin-top:0;color:#F94B00">Эксперимент на 5 минут: меняем поведение агента правкой роли</h3>
-      <p><strong>Цель опыта:</strong> Переключить профиль независимого рецензента со строгого контроля на поддерживающего тьютора одной строкой и проверить разницу в балле и тоне отзыва.</p>
+      <h3 style="margin-top:0;color:#F94B00">Эксперимент с ролью: меняем поведение агента</h3>
+      <p><strong>Цель опыта:</strong> Переключить профиль независимого рецензента со строгого контроля на поддерживающего тьютора одной строкой и сравнить балл и тон комментария.</p>
       <div class="cmd-label">Способ А — одной фразой прямо в чате Ведущему:</div>
       <pre class="cmd" style="background:#FFFFFF">Поменяй в конце файла 03-quiz-and-grading/roles/quiz_reviewer.md строку «Активный профиль: Строгий критериальный контроль» на «Активный профиль: Поддерживающий тьютор» и заново вызови только рецензента по тем же работам.</pre>
-      <p style="font-size:9.3pt"><strong>Способ Б (вручную в редакторе):</strong> Или откройте 03-quiz-and-grading/roles/quiz_reviewer.md на строке 24 и замените название активного профиля вручную.</p>
+      <p style="font-size:9.3pt"><strong>Способ Б (вручную в редакторе):</strong> Или откройте 03-quiz-and-grading/roles/quiz_reviewer.md через панель «Файлы» и замените последнюю строку профиля вручную.</p>
       <p><strong>Команда для проверки изменений:</strong> <code>Вызови заново рецензента quiz_reviewer и сравни с прошлым вердиктом</code></p>
-      <p style="margin-bottom:0"><strong>На что обратить внимание в новом ответе:</strong> Рецензент в новом чистом окне предложит +1 поощрительный балл за сохранённую логику медианы и перестроит комментарий в тёплую развивающую подсказку.</p>
+      <p style="margin-bottom:0"><strong>На что обратить внимание в новом ответе:</strong> Рецензент в новом чистом окне предложит +1 поощрительный балл за сохранённую логику медианы и смягчит тон обратной связи.</p>
     </div>
     
 <h3 class="page-break">Справочник открытых карточек ролей этого кейса</h3>
 
                 <div class="role-dump">
-                  <div><strong>Методист-составитель (quiz_author)</strong> · <a href="../../03-quiz-and-grading/roles/quiz_author.md"><code>03-quiz-and-grading/roles/quiz_author.md</code></a></div>
+                  <div><strong>Методист-составитель (quiz_author)</strong> · <a href="https://github.com/SoloWayG/Agents_role_lesson/blob/main/03-quiz-and-grading/roles/quiz_author.md"><code>03-quiz-and-grading/roles/quiz_author.md</code></a></div>
                   <pre># Карточка роли агента: Методист-составитель (`quiz_author`)
 
 &gt; *Открытая карточка первого помощника преподавателя в Кейсе 3. Эту инструкцию легко перенести на подготовку любой вашей проверочной работы.*
@@ -419,7 +418,7 @@ figure.screen figcaption strong { color: #1E50A0; }
                 
 
                 <div class="role-dump">
-                  <div><strong>Независимый рецензент (quiz_reviewer)</strong> · <a href="../../03-quiz-and-grading/roles/quiz_reviewer.md"><code>03-quiz-and-grading/roles/quiz_reviewer.md</code></a></div>
+                  <div><strong>Независимый рецензент (quiz_reviewer)</strong> · <a href="https://github.com/SoloWayG/Agents_role_lesson/blob/main/03-quiz-and-grading/roles/quiz_reviewer.md"><code>03-quiz-and-grading/roles/quiz_reviewer.md</code></a></div>
                   <pre># Карточка роли агента: Независимый рецензент (`quiz_reviewer`)
 
 &gt; *Открытая карточка второго помощника преподавателя в Кейсе 3. Работает в отдельном изолированном контексте с правами только на чтение (`read`), чтобы не подстраиваться под мнение автора.*

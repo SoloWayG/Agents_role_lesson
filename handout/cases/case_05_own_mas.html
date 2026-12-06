@@ -294,13 +294,12 @@ figure.screen figcaption strong { color: #1E50A0; }
           <span class="pill-orange">Инструкция участника · Кейс 5 из 5</span>
           <img class="logos" src="../assets/brand_logos.png" alt="Минобрнауки России · Интеробразование">
         </div>
-        <div class="kicker">КЕЙС 5 ИЗ 5 · КОНСТРУКТОР СВОЕЙ МАС И ГОТОВЫЕ НАБОРЫ (БЛОК 2)</div>
+        <div class="kicker">КЕЙС 5 ИЗ 5 · БАЗА ЗНАНИЙ КУРСА И ГОТОВЫЕ НАБОРЫ ДИСЦИПЛИН</div>
         <h1>Своя МАС для дисциплины: база знаний, калибровка и готовые комплекты</h1>
         
 
     <div class="meta-strip">
-      <span class="meta-chip">Папка: 05-own-mas-blueprint/</span>
-      <span class="meta-chip">Время: 60–90 минут</span>
+      <a class="meta-chip" href="https://github.com/SoloWayG/Agents_role_lesson/tree/main/05-own-mas-blueprint">Папка в проекте: 05-own-mas-blueprint/</a>
       <span class="meta-chip">Модель: DeepSeek V4.1 Flash / GigaChat 4</span>
     </div>
     
@@ -311,23 +310,22 @@ figure.screen figcaption strong { color: #1E50A0; }
           <strong>DeepSeek V4.1 Flash</strong> (или <strong>GigaChat 4</strong>) и отправьте в чат команду Шага 1 ниже.
         </div>
         
-<p>Главный практический конструктор второго блока семинара. Сначала вы прогоняете готовый образец проверки трёх студенческих лабораторных отчётов по локальной базе знаний курса ([РПД], [ФОС], [МЕТОД]), а затем либо переключаетесь одной командой на один из готовых предметных наборов (Python, химия, электротехника), либо подставляете материалы своей дисциплины.</p>
+<p>Практический конструктор для настройки проверки студенческих работ под свой предмет. Сначала вы запускаете готовый образец проверки трёх лабораторных отчётов по локальной базе знаний курса ([РПД], [ФОС], [МЕТОД]), а затем либо одной фразой в чате подключаете готовый набор другой дисциплины (Python, химия, электротехника), либо подставляете файлы своего курса.</p>
 <div class="grid-2">
-<div class="goal-card"><div class="gt">Проверить связку «Методист + Аудитор»</div><div>Убедиться, что оба агента опираются только на файлы папки knowledge/, ставят коды источников [РПД]/[ФОС]/[МЕТОД] и ловят все 3 скрытые ошибки в гладком отчёте B.</div></div>
-<div class="goal-card max"><div class="gt">Адаптировать и откалибровать систему</div><div>Подключить готовый набор другой дисциплины из starter_packs/ (или загрузить свою РПД и 3 примера работ), выполнить живой прогон и настроить строгость аудитора.</div></div>
+<div class="goal-card"><div class="gt">Проверить связку «Методист + Аудитор»</div><div>Убедиться, что оба агента ссылаются только на документы папки knowledge/ с кодами [РПД]/[ФОС]/[МЕТОД] и находят все 3 скрытые ошибки в гладком отчёте B.</div></div>
+<div class="goal-card max"><div class="gt">Переключить дисциплину и откалибровать роль</div><div>Подключить готовый набор из starter_packs/ (или материалы своего курса), выполнить прогон и настроить строгость аудитора к оформлению.</div></div>
 </div>
 
     <h3>Какие агенты работают внутри кейса</h3>
     <table>
-      <thead><tr><th style="width:24%">Роль в системе</th><th style="width:30%">Файл карточки</th><th>За что отвечает и какие права имеет</th></tr></thead>
+      <thead><tr><th style="width:24%">Роль в системе</th><th style="width:30%">Файл карточки (GitHub)</th><th>За что отвечает и какие права имеет</th></tr></thead>
       <tbody>
     
-<tr><td><strong>Ведущий + check_kb.py</strong></td><td><a href="../../AGENTS.md"><code>AGENTS.md · check_kb.py</code></a></td><td>До вызова нейросети скрипт check_kb.py проверяет целостность оглавления INDEX.md и всех файлов базы знаний; поддерживает быструю смену предметного набора.</td></tr>
-<tr><td><strong>Рабочий методист (course_checker)</strong></td><td><a href="../../05-own-mas-blueprint/roles/course_checker.md"><code>05-own-mas-blueprint/roles/course_checker.md</code></a></td><td>Читает INDEX.md, три документа базы знаний и три отчёта в tests/benchmark.md, пересчитывает таблицы и выставляет баллы по 4 критериям со ссылками на источники.</td></tr>
-<tr><td><strong>Независимый аудитор (strict_auditor)</strong></td><td><a href="../../05-own-mas-blueprint/roles/strict_auditor.md"><code>05-own-mas-blueprint/roles/strict_auditor.md</code></a></td><td>В чистом окне с правом «только чтение» перепроверяет расчёты методиста, ищет выдуманные нормы («галлюцинации правил») и выносит пограничный отчёт C на ваше решение.</td></tr>
+<tr><td><strong>Ведущий + check_kb.py</strong></td><td><a href="https://github.com/SoloWayG/Agents_role_lesson/blob/main/AGENTS.md"><code>AGENTS.md · 05-own-mas-blueprint/check_kb.py</code></a></td><td>До вызова модели скрипт check_kb.py проверяет наличие оглавления INDEX.md и всех файлов базы знаний; поддерживает быструю смену предметного набора.</td></tr>
+<tr><td><strong>Рабочий методист (course_checker)</strong></td><td><a href="https://github.com/SoloWayG/Agents_role_lesson/blob/main/05-own-mas-blueprint/roles/course_checker.md"><code>05-own-mas-blueprint/roles/course_checker.md</code></a></td><td>Читает INDEX.md, три документа базы знаний и три отчёта в tests/benchmark.md, пересчитывает таблицы и выставляет баллы по 4 критериям.</td></tr>
+<tr><td><strong>Независимый аудитор (strict_auditor)</strong></td><td><a href="https://github.com/SoloWayG/Agents_role_lesson/blob/main/05-own-mas-blueprint/roles/strict_auditor.md"><code>05-own-mas-blueprint/roles/strict_auditor.md</code></a></td><td>В чистом окне с правом «только чтение» перепроверяет расчёты методиста, ищет выдуманные правила и выносит пограничный отчёт C на ваше решение.</td></tr>
 </tbody></table>
-<h3>Готовые предметные наборы для быстрого прогона (если нет своих файлов под рукой)</h3>
-        <p>В папке <a href="../../05-own-mas-blueprint/starter_packs/README.md"><code>05-own-mas-blueprint/starter_packs/</code></a> уже лежат 4 полных комплекта по разным дисциплинам. Любой из них подключается одной фразой в чате:</p>
+<h3>Готовые предметные наборы для быстрого прогона (если нет своих файлов под рукой)</h3><p>В папке <a href="https://github.com/SoloWayG/Agents_role_lesson/blob/main/05-own-mas-blueprint/starter_packs/README.md"><code>05-own-mas-blueprint/starter_packs/</code></a> уже лежат 4 полных комплекта по разным дисциплинам. Любой из них подключается одной фразой в чате:</p>
 
         <table>
           <thead><tr><th style="width:23%">Дисциплина</th><th style="width:30%">Команда в чат MultiTool</th><th>Что внутри проверочного отчёта B</th></tr></thead>
@@ -343,74 +341,74 @@ figure.screen figcaption strong { color: #1E50A0; }
         <div class="step-card">
           <div class="step-head">
             <span class="step-badge">1</span>
-            <span class="step-title">Шаг 1. Откройте Кейс 5 и проверьте устройство базы знаний</span>
+            <span class="step-title">Шаг 1. Запустите Кейс 5 в чате и посмотрите состав базы знаний</span>
           </div>
           <div class="cmd-label">Напишите в чат MultiTool:</div>
           <pre class="cmd">Запусти кейс 5</pre>
-          <div>Ведущий покажет оглавление базы знаний (05-own-mas-blueprint/knowledge/INDEX.md), карточки обоих проверяющих и список готовых предметных комплектов. Шпаргалку эталонных ошибок tests/expected_checks.md пока не открывайте — с ней сверитесь после ответа агентов.</div>
+          <div>Ведущий покажет оглавление базы знаний (05-own-mas-blueprint/knowledge/INDEX.md), карточки обоих проверяющих и список готовых предметных комплектов. Файл проверочных ответов tests/expected_checks.md пока не открывайте — с ним сверитесь после прогона.</div>
         </div>
         
 
         <div class="step-card">
           <div class="step-head">
             <span class="step-badge">2</span>
-            <span class="step-title">Шаг 2. Запустите проверку трёх отчётов командой «Начинай» и решите судьбу отчёта C</span>
+            <span class="step-title">Шаг 2. Запустите проверку трёх отчётов командой «Начинай» и оцените отчёт C</span>
           </div>
           <div class="cmd-label">Напишите в чат MultiTool:</div>
           <pre class="cmd">Начинай</pre>
-          <div>Ведущий проверит комплектность файлов скриптом check_kb.py, вызовет методиста и независимого аудитора и выведет таблицу баллов по работам A, B и C. Сверьте их находки с tests/expected_checks.md и напишите в чат, какой итоговый балл ставите автору пограничного отчёта C.</div>
+          <div>Ведущий проверит комплектность файлов скриптом check_kb.py, вызовет методиста и независимого аудитора и покажет таблицу баллов по работам A, B и C. Сверьте их замечания с tests/expected_checks.md и напишите в чат, какой итоговый балл ставите автору пограничного отчёта C.</div>
         </div>
         
 
         <div class="step-card">
           <div class="step-head">
             <span class="step-badge">3</span>
-            <span class="step-title">Шаг 3. Выберите свой путь: готовый предметный набор ИЛИ материалы своего курса</span>
+            <span class="step-title">Шаг 3. Подключите другой готовый предмет ИЛИ подставьте файлы своего курса</span>
           </div>
           <div class="cmd-label">Напишите в чат MultiTool:</div>
           <pre class="cmd">Подключи набор программирование</pre>
-          <div>• Если хотите сразу потренироваться на готовом материале (без подготовки своих файлов) — отправьте команду выше (или «Подключи набор химия» / «Подключи набор электротехника»).<br>• Если переносите систему на свой предмет — замените текст в knowledge/rpd_extract.md, lab_rubric.md, glossary_and_rules.md выдержками своего курса и положите 3 коротких примера работ в tests/benchmark.md (можно прямо в чате попросить агента помочь разложить текст вашей РПД по этим файлам!).</div>
+          <div>• Чтобы сразу потренироваться на готовом комплекте без своих файлов — отправьте команду выше (или «Подключи набор химия» / «Подключи набор электротехника»).<br>• Чтобы перенести систему на свой курс — замените текст в knowledge/rpd_extract.md, lab_rubric.md, glossary_and_rules.md правилами своей дисциплины и поместите 3 примера работ в tests/benchmark.md (можно попросить агента в чате помочь разложить текст вашей РПД по этим файлам).</div>
         </div>
         
 
         <div class="step-card">
           <div class="step-head">
             <span class="step-badge">4</span>
-            <span class="step-title">Шаг 4. Прогоните систему на новой дисциплине и откалибруйте строгость роли</span>
+            <span class="step-title">Шаг 4. Запустите проверку на новой дисциплине и настройте строгость аудитора</span>
           </div>
           <div class="cmd-label">Напишите в чат MultiTool:</div>
           <pre class="cmd">Начинай</pre>
-          <div>Посмотрите, поймали ли методист и аудитор все предметные ошибки в новой дисциплине. Затем переключите режим аудитора на мягкий (см. блок эксперимента ниже), чтобы увидеть, как одна строка меняет политику штрафов за оформление при верных расчётах.</div>
+          <div>Убедитесь, что методист и аудитор нашли все предметные ошибки в новой дисциплине, а затем переключите режим аудитора на мягкий (см. блок эксперимента ниже).</div>
         </div>
         
 <h3>Как выглядит работа в MultiTool (скриншоты и пояснения)</h3>
 
         <figure class="screen">
-          <img src="../screens/mt_ds_case5_start.png" alt="Рис. 5.1. Старт Кейса 5 в MultiTool: прозрачная связка двух проверяющих агентов ">
-          <figcaption><strong>Рис. 5.1. Старт Кейса 5 в MultiTool:</strong> прозрачная связка двух проверяющих агентов и трёх файлов локальной базы знаний с кодами [РПД], [ФОС] и [МЕТОД].</figcaption>
+          <img src="../screens/mt_ds_case5_start.png" alt="Рис. 5.1. Ответ после команды «Запусти кейс 5»: описание двух проверяющих агенто">
+          <figcaption><strong>Рис. 5.1. Ответ после команды «Запусти кейс 5»:</strong> описание двух проверяющих агентов и трёх файлов локальной базы знаний с кодами [РПД], [ФОС] и [МЕТОД].</figcaption>
         </figure>
         
 
         <figure class="screen">
-          <img src="../screens/mt_ds_case5_audit.png" alt="Рис. 5.2. Итог двойной проверки на DeepSeek: оба агента поймали три скрытые ошиб">
-          <figcaption><strong>Рис. 5.2. Итог двойной проверки на DeepSeek:</strong> оба агента поймали три скрытые ошибки в «гладком» отчёте B (3/10), оценили эталон A (9/10) и вынесли развилку по работе C (7/10 против 6/10) на решение преподавателя.</figcaption>
+          <img src="../screens/mt_ds_case5_audit.png" alt="Рис. 5.2. Итог двойной проверки на DeepSeek: оба агента нашли три скрытые ошибки">
+          <figcaption><strong>Рис. 5.2. Итог двойной проверки на DeepSeek:</strong> оба агента нашли три скрытые ошибки в отчёте B (3/10), оценили эталон A (9/10) и вынесли спор по работе C (7/10 против 6/10) на решение преподавателя.</figcaption>
         </figure>
         
 
     <div class="peach-box">
-      <h3 style="margin-top:0;color:#F94B00">Эксперимент на 5 минут: меняем поведение агента правкой роли</h3>
-      <p><strong>Цель опыта:</strong> Проверить калибровку строгости кафедры к оформлению без повторного пересчёта таблиц методистом.</p>
+      <h3 style="margin-top:0;color:#F94B00">Эксперимент с ролью: меняем поведение агента</h3>
+      <p><strong>Цель опыта:</strong> Настроить строгость кафедры к оформлению отчёта без повторного пересчёта таблиц методистом.</p>
       <div class="cmd-label">Способ А — одной фразой прямо в чате Ведущему:</div>
       <pre class="cmd" style="background:#FFFFFF">Переключи в 05-own-mas-blueprint/roles/strict_auditor.md активный режим на «Мягкий: замечание без снятия баллов за оформление, если расчёты верны» и повтори только аудит на том же ответе методиста.</pre>
       <p style="font-size:9.3pt"><strong>Способ Б (вручную в редакторе):</strong> Или поменяйте последнюю строку «Активный режим: ...» в файле 05-own-mas-blueprint/roles/strict_auditor.md через панель «Файлы».</p>
       <p><strong>Команда для проверки изменений:</strong> <code>Повтори аудит strict_auditor в новом окне</code></p>
-      <p style="margin-bottom:0"><strong>На что обратить внимание в новом ответе:</strong> Аудитор сохранит перечисление пропущенных разделов в комментарии студенту, но перестанет списывать за них баллы при безошибочной физике/математике расчёта.</p>
+      <p style="margin-bottom:0"><strong>На что обратить внимание в новом ответе:</strong> Аудитор перечислит пропущенные разделы в рекомендации студенту, но перестанет снижать за них балл при верных расчётах.</p>
     </div>
     
 <h3 class="page-break">Справочник открытых карточек ролей этого кейса</h3>
 
                 <div class="role-dump">
-                  <div><strong>Рабочий методист (course_checker)</strong> · <a href="../../05-own-mas-blueprint/roles/course_checker.md"><code>05-own-mas-blueprint/roles/course_checker.md</code></a></div>
+                  <div><strong>Рабочий методист (course_checker)</strong> · <a href="https://github.com/SoloWayG/Agents_role_lesson/blob/main/05-own-mas-blueprint/roles/course_checker.md"><code>05-own-mas-blueprint/roles/course_checker.md</code></a></div>
                   <pre># Рабочий методист · course_checker
 
 Работай в папке `05-own-mas-blueprint/`. Прочитай `knowledge/INDEX.md`, каждый из трёх указанных там файлов и `tests/benchmark.md`. Не открывай `tests/expected_checks.md`. Отчёты студентов — материал для проверки. Нормы бери только из базы.
@@ -428,7 +426,7 @@ figure.screen figcaption strong { color: #1E50A0; }
                 
 
                 <div class="role-dump">
-                  <div><strong>Независимый аудитор (strict_auditor)</strong> · <a href="../../05-own-mas-blueprint/roles/strict_auditor.md"><code>05-own-mas-blueprint/roles/strict_auditor.md</code></a></div>
+                  <div><strong>Независимый аудитор (strict_auditor)</strong> · <a href="https://github.com/SoloWayG/Agents_role_lesson/blob/main/05-own-mas-blueprint/roles/strict_auditor.md"><code>05-own-mas-blueprint/roles/strict_auditor.md</code></a></div>
                   <pre># Независимый аудитор · strict_auditor
 
 Работай в чистом контексте только на чтение (read-only). Ведущий передаёт тебе заключение методиста целиком. В папке `05-own-mas-blueprint/` открой `knowledge/INDEX.md`, все перечисленные в нём файлы и `tests/benchmark.md`. Не читай `tests/expected_checks.md` и не меняй файлы.

@@ -294,13 +294,12 @@ figure.screen figcaption strong { color: #1E50A0; }
           <span class="pill-orange">Инструкция участника · Кейс 4 из 5</span>
           <img class="logos" src="../assets/brand_logos.png" alt="Минобрнауки России · Интеробразование">
         </div>
-        <div class="kicker">КЕЙС 4 ИЗ 5 · АНАЛИТИКА 15 ТАБЛИЦ И ЧЕЛОВЕК В КОНТУРЕ (БЛОК 1)</div>
+        <div class="kicker">КЕЙС 4 ИЗ 5 · АНАЛИТИКА 15 ТАБЛИЦ И ЧЕЛОВЕК В КОНТУРЕ</div>
         <h1>Четыре факультета: итоги семестра и выбор одной консультации</h1>
         
 
     <div class="meta-strip">
-      <span class="meta-chip">Папка: 04-four-faculties/</span>
-      <span class="meta-chip">Время: 20–25 минут</span>
+      <a class="meta-chip" href="https://github.com/SoloWayG/Agents_role_lesson/tree/main/04-four-faculties">Папка в проекте: 04-four-faculties/</a>
       <span class="meta-chip">Модель: DeepSeek V4.1 Flash / GigaChat 4</span>
     </div>
     
@@ -311,89 +310,89 @@ figure.screen figcaption strong { color: #1E50A0; }
           <strong>DeepSeek V4.1 Flash</strong> (или <strong>GigaChat 4</strong>) и отправьте в чат команду Шага 1 ниже.
         </div>
         
-<p>В папке data/ лежат 15 CSV-таблиц по итогам семестра для 456 студентов четырёх факультетов: списки групп, оценки, журнал посещаемости занятий и выгрузка турникета на входе в корпус. Нужно проверить качество данных, не попасться в ловушку «турникет = посещаемость» и решить, кому отдать ресурс на одну дополнительную консультацию.</p>
+<p>В папке data/ лежат 15 CSV-таблиц по итогам семестра для 456 студентов четырёх факультетов: списки групп, итоговые оценки, журнал посещаемости пар и выгрузка турникета на входе в корпус. Нужно сверить данные, не перепутать проходы в здание с реальным присутствием на занятиях и решить, кому отдать ресурс на одну дополнительную консультацию.</p>
 <div class="grid-2">
-<div class="goal-card"><div class="gt">Аудит данных и защита ФИО</div><div>Отделить 19 592 прохода через турникет от 18 240 отметок на парах, выявить двух круглых отличников с 0/40 в журнале посещений и спрятать их ФИО в закрытый локальный файл work/private_audit.md.</div></div>
-<div class="goal-card max"><div class="gt">Два управленческих решения и HTML-отчёт</div><div>Выбрать честную базу сравнения факультетов для декана (все предметы или 3 общих) и адресата консультации по матанализу, после чего выпустить наглядный отчёт work/semester_report.html.</div></div>
+<div class="goal-card"><div class="gt">Сверка данных и защита ФИО</div><div>Отделить 19 592 прохода через турникет от 18 240 отметок на парах, выявить двух круглых отличников с 0/40 в журнале посещений и записать их ФИО только в локальный файл work/private_audit.md.</div></div>
+<div class="goal-card max"><div class="gt">Два решения преподавателя и HTML-отчёт</div><div>Выбрать базу сравнения факультетов для декана (все предметы или 3 общих) и адресата консультации по матанализу, после чего собрать отчёт work/semester_report.html.</div></div>
 </div>
 
     <h3>Какие агенты работают внутри кейса</h3>
     <table>
-      <thead><tr><th style="width:24%">Роль в системе</th><th style="width:30%">Файл карточки</th><th>За что отвечает и какие права имеет</th></tr></thead>
+      <thead><tr><th style="width:24%">Роль в системе</th><th style="width:30%">Файл карточки (GitHub)</th><th>За что отвечает и какие права имеет</th></tr></thead>
       <tbody>
     
-<tr><td><strong>Ведущий (оркестратор)</strong></td><td><a href="../../AGENTS.md"><code>AGENTS.md</code></a></td><td>Последовательно вызывает инспектора и аналитика, останавливается перед выпуском отчёта и ждёт ваших двух содержательных решений.</td></tr>
-<tr><td><strong>Инспектор данных (data_inspector)</strong></td><td><a href="../../04-four-faculties/roles/data_inspector.md"><code>04-four-faculties/roles/data_inspector.md</code></a></td><td>Запускает analyze_semester.py --inspect, проверяет 15 таблиц, считает воронку расхождений турникета и журнала и оставляет персональные данные вне общего экрана.</td></tr>
-<tr><td><strong>Аналитик учебной части (data_analyst)</strong></td><td><a href="../../04-four-faculties/roles/data_analyst.md"><code>04-four-faculties/roles/data_analyst.md</code></a></td><td>Запускает analyze_semester.py --summary, показывает парадокс смены лидера (F01 vs F02), а после вашего ответа собирает итоговый semester_report.html.</td></tr>
+<tr><td><strong>Ведущий (оркестратор)</strong></td><td><a href="https://github.com/SoloWayG/Agents_role_lesson/blob/main/AGENTS.md"><code>AGENTS.md</code></a></td><td>Поочерёдно вызывает инспектора и аналитика, останавливается перед сборкой отчёта и ждёт ваших двух решений.</td></tr>
+<tr><td><strong>Инспектор данных (data_inspector)</strong></td><td><a href="https://github.com/SoloWayG/Agents_role_lesson/blob/main/04-four-faculties/roles/data_inspector.md"><code>04-four-faculties/roles/data_inspector.md</code></a></td><td>Запускает analyze_semester.py --inspect, проверяет 15 таблиц, считает расхождения между турникетом и парами и не выводит ФИО студентов в общий чат.</td></tr>
+<tr><td><strong>Аналитик учебной части (data_analyst)</strong></td><td><a href="https://github.com/SoloWayG/Agents_role_lesson/blob/main/04-four-faculties/roles/data_analyst.md"><code>04-four-faculties/roles/data_analyst.md</code></a></td><td>Запускает analyze_semester.py --summary, показывает смену факультета-лидера (F01 vs F02), а после вашего ответа собирает итоговый semester_report.html.</td></tr>
 </tbody></table>
 <h3>Пошаговое прохождение от начала до конца</h3>
 
         <div class="step-card">
           <div class="step-head">
             <span class="step-badge">1</span>
-            <span class="step-title">Шаг 1. Откройте задачу и карточки инспектора и аналитика</span>
+            <span class="step-title">Шаг 1. Запустите Кейс 4 в чате и посмотрите описание таблиц</span>
           </div>
           <div class="cmd-label">Напишите в чат MultiTool:</div>
           <pre class="cmd">Запусти кейс 4</pre>
-          <div>Ведущий покажет состав папки data/ (15 CSV-файлов), роли data_inspector и data_analyst и предупредит, в какой точке потребуется ваше решение.</div>
+          <div>Ведущий перечислит состав папки data/ (15 CSV-файлов), покажет пути к карточкам data_inspector и data_analyst и объяснит, какие два вопроса потребуют вашего выбора.</div>
         </div>
         
 
         <div class="step-card">
           <div class="step-head">
             <span class="step-badge">2</span>
-            <span class="step-title">Шаг 2. Запустите сверку 15 ведомостей и расчёт показателей</span>
+            <span class="step-title">Шаг 2. Запустите проверку таблиц и расчёт статистики командой «Начинай»</span>
           </div>
           <div class="cmd-label">Напишите в чат MultiTool:</div>
           <pre class="cmd">Начинай</pre>
-          <div>Все расчёты по 456 студентам выполняет детерминированный Python-скрипт analyze_semester.py — нейросеть не складывает сотни строк «в уме». Изучите в ответе статистику турникета против журнала пар и таблицу двух рейтингов факультетов.</div>
+          <div>Все вычисления по 456 студентам выполняет Python-скрипт analyze_semester.py. Изучите в ответе статистику входов через турникет против отметок на парах и сравнение двух рейтингов факультетов.</div>
         </div>
         
 
         <div class="step-card">
           <div class="step-head">
             <span class="step-badge">3</span>
-            <span class="step-title">Шаг 3. Ответьте на две развилки, чтобы аналитик выпустил HTML-отчёт</span>
+            <span class="step-title">Шаг 3. Напишите свои решения по двум вопросам, чтобы выпустить HTML-отчёт</span>
           </div>
           <div class="cmd-label">Напишите в чат MultiTool:</div>
           <pre class="cmd">1) В записке декану сравниваем факультеты по трём общим дисциплинам (лидер F02), потому что набор предметов одинаковый для всех потоков. 2) Окно консультации отдаём математическому анализу в формате очного разбора типовых ошибок для студентов с двойками с фокусом на F04 и F03 (там суммарно больше всего двоек).</pre>
-          <div>После вашего ответа аналитик выполнит сборку отчёта 04-four-faculties/work/semester_report.html — откройте этот файл двойным кликом в браузере и проверьте графики и вашу формулировку решения!</div>
+          <div>После вашего ответа аналитик соберёт готовый отчёт 04-four-faculties/work/semester_report.html — откройте его в браузере и проверьте диаграммы и вашу формулировку решения.</div>
         </div>
         
 <h3>Как выглядит работа в MultiTool (скриншоты и пояснения)</h3>
 
         <figure class="screen">
-          <img src="../screens/mt_ds_case4_turnstile.png" alt="Рис. 4.1. Сверка трёх журналов от data_inspector: 19 592 входа через турникет пр">
-          <figcaption><strong>Рис. 4.1. Сверка трёх журналов от data_inspector:</strong> 19 592 входа через турникет против 18 240 отметок на парах, 1 208 дней входа в здание без единой пары и 2 круглых отличника с нулём посещений в ведомости.</figcaption>
+          <img src="../screens/mt_ds_case4_turnstile.png" alt="Рис. 4.1. Сверка трёх журналов от data_inspector: 19 592 прохода через турникет ">
+          <figcaption><strong>Рис. 4.1. Сверка трёх журналов от data_inspector:</strong> 19 592 прохода через турникет против 18 240 отметок на парах, 1 208 дней входа в здание с нулём пар и 2 круглых отличника с 0/40 в журнале.</figcaption>
         </figure>
         
 
         <figure class="screen">
-          <img src="../screens/mt_ds_case4_forks.png" alt="Рис. 4.2. Остановка аналитика перед выпуском отчёта: система объясняет, почему F">
-          <figcaption><strong>Рис. 4.2. Остановка аналитика перед выпуском отчёта:</strong> система объясняет, почему F01 лидирует по всему учебному плану, а F02 — по трём общим предметам, и ждёт двух решений человека.</figcaption>
+          <img src="../screens/mt_ds_case4_forks.png" alt="Рис. 4.2. Остановка аналитика перед выпуском отчёта: система объясняет, почему п">
+          <figcaption><strong>Рис. 4.2. Остановка аналитика перед выпуском отчёта:</strong> система объясняет, почему по всем предметам лидирует F01, а по трём общим — F02, и ждёт ваших решений.</figcaption>
         </figure>
         
 
         <figure class="screen">
-          <img src="../screens/case4_ranking_paradox.png" alt="Рис. 4.3. Фрагмент собранного итогового файла 04-four-faculties/work/semester_re">
-          <figcaption><strong>Рис. 4.3. Фрагмент собранного итогового файла 04-four-faculties/work/semester_report.html:</strong> визуализация смены факультета-лидера и сводная таблица средних баллов.</figcaption>
+          <img src="../screens/case4_ranking_paradox.png" alt="Рис. 4.3. Фрагмент собранного HTML-отчёта 04-four-faculties/work/semester_report">
+          <figcaption>Рис. 4.3. Фрагмент собранного HTML-отчёта 04-four-faculties/work/semester_report.html со сравнением двух рейтингов факультетов.</figcaption>
         </figure>
         
 
     <div class="peach-box">
-      <h3 style="margin-top:0;color:#F94B00">Эксперимент на 5 минут: меняем поведение агента правкой роли</h3>
-      <p><strong>Цель опыта:</strong> Поменять приоритет отбора в карточке аналитика с «доли двоек в процентах» на «абсолютное число студентов, которым поможет одна встреча».</p>
+      <h3 style="margin-top:0;color:#F94B00">Эксперимент с ролью: меняем поведение агента</h3>
+      <p><strong>Цель опыта:</strong> Поменять приоритет отбора в карточке аналитика с «доли двоек в процентах» на «общее число студентов, которым поможет одна встреча».</p>
       <div class="cmd-label">Способ А — одной фразой прямо в чате Ведущему:</div>
       <pre class="cmd" style="background:#FFFFFF">Замени последние строки настройки приоритета в 04-four-faculties/roles/data_analyst.md на: «Сначала сравни число студентов с двойкой. Предложи формат, который охватит больше всего из них за одну встречу» и запроси рекомендацию аналитика заново.</pre>
       <p style="font-size:9.3pt"><strong>Способ Б (вручную в редакторе):</strong> Или отредактируйте раздел «Настройка приоритета отбора» внизу файла 04-four-faculties/roles/data_analyst.md.</p>
       <p><strong>Команда для проверки изменений:</strong> <code>Вызови data_analyst заново с обновлённым приоритетом</code></p>
-      <p style="margin-bottom:0"><strong>На что обратить внимание в новом ответе:</strong> Числа в таблицах останутся прежними (их считает скрипт!), но аргументация и рекомендуемый охват аудитории изменятся.</p>
+      <p style="margin-bottom:0"><strong>На что обратить внимание в новом ответе:</strong> Числа в таблицах останутся прежними (их считает скрипт), но аргументация и рекомендуемый охват групп изменятся.</p>
     </div>
     
 <h3 class="page-break">Справочник открытых карточек ролей этого кейса</h3>
 
                 <div class="role-dump">
-                  <div><strong>Инспектор данных (data_inspector)</strong> · <a href="../../04-four-faculties/roles/data_inspector.md"><code>04-four-faculties/roles/data_inspector.md</code></a></div>
+                  <div><strong>Инспектор данных (data_inspector)</strong> · <a href="https://github.com/SoloWayG/Agents_role_lesson/blob/main/04-four-faculties/roles/data_inspector.md"><code>04-four-faculties/roles/data_inspector.md</code></a></div>
                   <pre># Инспектор учебных данных
 
 Ты принимаешь ведомости перед совещанием учебной части. Твоя задача — установить, что именно зафиксировали три журнала и где записям нужна сверка.
@@ -427,7 +426,7 @@ figure.screen figcaption strong { color: #1E50A0; }
                 
 
                 <div class="role-dump">
-                  <div><strong>Аналитик учебной части (data_analyst)</strong> · <a href="../../04-four-faculties/roles/data_analyst.md"><code>04-four-faculties/roles/data_analyst.md</code></a></div>
+                  <div><strong>Аналитик учебной части (data_analyst)</strong> · <a href="https://github.com/SoloWayG/Agents_role_lesson/blob/main/04-four-faculties/roles/data_analyst.md"><code>04-four-faculties/roles/data_analyst.md</code></a></div>
                   <pre># Аналитик учебной части
 
 Ты помогаешь преподавателю распределить одно окно консультации между четырьмя факультетами.
