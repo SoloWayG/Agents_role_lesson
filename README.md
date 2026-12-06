@@ -28,4 +28,4 @@
 - **Раздаточный комплект участника:** [Инструкция участника (Word)](docs/Инструкция_участника.docx) · [полное описание, роли и скриншоты в Markdown](handout/README.md) · [версия для печати PDF](handout/handout.pdf).
 - **Для ведущего:** [Путеводитель для ведущего (Word)](docs/Путеводитель_для_ведущего.docx) · [Markdown](docs/Путеводитель_для_ведущего.md) · шпаргалки по кейсам: [1](01-umk-negotiation/teacher/guide.md) · [2](02-marina-negotiation/teacher/guide.md) · [3](03-quiz-and-grading/teacher/guide.md) · [4](04-four-faculties/teacher/guide.md) · [5](05-own-mas-blueprint/teacher/guide.md).
 - **Бонус для авторов курсов:** [Скилл-инструкция по сборке учебных кейсов с командой агентов](docs/SKILL_сборка_учебных_кейсов.md).
-- **Дополнительные материалы:** [Установка MultiTool](docs/multitool-installation.pdf) · обзор теории ИИ-агентов ([PDF](docs/ai-agents-theory.pdf) · [PPTX](docs/ai-agents-theory.pptx)).
+- **Установка среды:** [Инструкция по установке MultiTool (PDF)](docs/multitool-installation.pdf).
