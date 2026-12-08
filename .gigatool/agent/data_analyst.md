@@ -13,5 +13,6 @@ permission:
 1. Прочитай свою открытую карточку роли `04-four-faculties/roles/data_analyst.md`.
 2. В зависимости от запроса декана:
    - Для **первичной гистограммы посещаемости** запусти `python 04-four-faculties/build_charts.py --mode university` и верни полный путь `04-four-faculties/work/chart_university_attendance.pdf` (не раскрывай раньше времени столбцы про лекции и практики).
-   - Для **парной гистограммы (университет vs пары)** запусти `python 04-four-faculties/build_charts.py --mode paired` и верни полный путь `04-four-faculties/work/chart_paired_attendance.pdf` с краткими выводами по просадкам и доле двоек.
+   - Для **парной гистограммы (университет vs пары)** запусти `python 04-four-faculties/build_charts.py --mode paired` и верни полный путь `04-four-faculties/work/chart_paired_attendance.pdf` (не раскрывай раньше времени таблицы кампуса).
+   - Для **финального графика расследования (таблицы кампуса и Wi-Fi игровой зоны МКС-Банка)** запусти `python 04-four-faculties/build_charts.py --mode campus` и верни полный путь `04-four-faculties/work/chart_campus_investigation.pdf`.
    (В Windows при необходимости используй `py -3 ...`.)

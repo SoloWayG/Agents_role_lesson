@@ -362,20 +362,168 @@ def print_inspect(columns, stats):
         )
 
 
+def load_campus_stats(stats):
+    logs_dir = DATA_DIR / "campus_logs"
+    files = {
+        "wifi": logs_dir / "wifi_mks_bank_gamezone.csv",
+        "canteen": logs_dir / "canteen_visits.csv",
+        "library": logs_dir / "library_visits.csv",
+        "coworking": logs_dir / "coworking_visits.csv",
+    }
+    counts = {k: {s["id"]: 0 for s in stats} for k in files}
+    for key, path in files.items():
+        if not path.exists():
+            continue
+        with path.open(encoding="utf-8-sig") as f:
+            for r in csv.DictReader(f):
+                fid = r.get("faculty_id")
+                if fid in counts[key]:
+                    counts[key][fid] += 1
+
+    enriched = []
+    for s in stats:
+        fid = s["id"]
+        total_slots = s["rows"] * 2
+        missed_pct = 100.0 - s["class_pct"]
+        enriched.append({
+            **s,
+            "missed_pct": missed_pct,
+            "wifi_pct": 100.0 * counts["wifi"][fid] / total_slots,
+            "canteen_pct": 100.0 * counts["canteen"][fid] / total_slots,
+            "library_pct": 100.0 * counts["library"][fid] / total_slots,
+            "coworking_pct": 100.0 * counts["coworking"][fid] / total_slots,
+        })
+    return files, enriched
+
+
+def build_campus_svg(enriched):
+    w, h = 680, 355
+    left, right, top, bottom = 58, 650, 56, 280
+    plot_h = bottom - top
+    max_val = 60.0
+    parts = [
+        f'<rect width="{w}" height="{h}" fill="#fafcff"/>',
+        '<rect x="58" y="14" width="14" height="14" rx="3" fill="#64748b"/>',
+        '<text x="78" y="25" font-size="11.5" font-weight="600" fill="#1c2536">Пропуск пар (% всех занятий)</text>',
+        '<rect x="300" y="14" width="14" height="14" rx="3" fill="#f94b00"/>',
+        '<text x="320" y="25" font-size="11.5" font-weight="600" fill="#1c2536">В Wi-Fi игровой зоны МКС-Банка во время пар</text>',
+    ]
+    for pct in (0, 15, 30, 45, 60):
+        y = bottom - plot_h * pct / max_val
+        parts.append(f'<line x1="{left}" y1="{y:.1f}" x2="{right}" y2="{y:.1f}" stroke="#d6e0ee" stroke-width="1"/>')
+        parts.append(f'<text x="{left - 8}" y="{y + 4:.1f}" text-anchor="end" font-size="11" fill="#52647d">{pct}%</text>')
+
+    slot = (right - left) / len(enriched)
+    bar_w = 48
+    gap = 10
+    for idx, st in enumerate(enriched):
+        cx = left + slot * (idx + 0.5)
+        x1 = cx - bar_w - gap / 2
+        x2 = cx + gap / 2
+
+        h1 = plot_h * min(st["missed_pct"], max_val) / max_val
+        y1 = bottom - h1
+        parts.append(f'<rect x="{x1:.1f}" y="{y1:.1f}" width="{bar_w}" height="{h1:.1f}" rx="4" fill="#64748b"/>')
+        parts.append(
+            f'<text x="{x1 + bar_w / 2:.1f}" y="{y1 - 7:.1f}" text-anchor="middle" font-size="11.5" font-weight="700" fill="#475569">'
+            f'{st["missed_pct"]:.1f}%</text>'
+        )
+
+        h2 = plot_h * min(st["wifi_pct"], max_val) / max_val
+        y2 = bottom - h2
+        parts.append(f'<rect x="{x2:.1f}" y="{y2:.1f}" width="{bar_w}" height="{h2:.1f}" rx="4" fill="#f94b00"/>')
+        parts.append(
+            f'<text x="{x2 + bar_w / 2:.1f}" y="{y2 - 7:.1f}" text-anchor="middle" font-size="11.5" font-weight="700" fill="#d43f00">'
+            f'{st["wifi_pct"]:.1f}%</text>'
+        )
+
+        parts.append(
+            f'<text x="{cx:.1f}" y="{bottom + 20}" text-anchor="middle" font-size="12" font-weight="700" fill="#1c2536">'
+            f'{escape(st["id"])}</text>'
+        )
+        parts.append(
+            f'<text x="{cx:.1f}" y="{bottom + 36}" text-anchor="middle" font-size="10.2" fill="#4f617a">'
+            f'{escape(st["short"][:24])}</text>'
+        )
+
+    parts.append(f'<line x1="{left}" y1="{bottom}" x2="{right}" y2="{bottom}" stroke="#6c7f99" stroke-width="1.4"/>')
+    return (
+        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="100%" '
+        f'font-family="Inter, Arial, sans-serif">{"".join(parts)}</svg>'
+    )
+
+
+def render_campus(stats):
+    WORK_DIR.mkdir(parents=True, exist_ok=True)
+    _, enriched = load_campus_stats(stats)
+    rows_html = "".join(
+        f"<tr><td><strong>{escape(s['id'])}</strong> · {escape(s['name'])}</td>"
+        f"<td><strong>{s['missed_pct']:.1f}%</strong></td>"
+        f"<td><strong>{s['wifi_pct']:.1f}%</strong></td>"
+        f"<td>{s['canteen_pct']:.1f}%</td>"
+        f"<td>{s['library_pct']:.1f}%</td>"
+        f"<td>{s['coworking_pct']:.1f}%</td></tr>"
+        for s in enriched
+    )
+    summary = (
+        "<table><thead><tr><th>Факультет</th><th>Пропуск пар</th><th>Wi-Fi игровой зоны МКС-Банка</th><th>Столовая</th><th>Библиотека</th><th>Коворкинг</th></tr></thead>"
+        f"<tbody>{rows_html}</tbody></table>"
+        '<div class="note"><strong>Разгадка расследования:</strong> библиотека, столовая и коворкинг объясняют лишь 2–5% прогулов. '
+        "Подавляющая часть студентов (~90% всех пропусков на каждом факультете) во время пар подключена к сети "
+        "<code>MKS-Bank-GameZone-5G</code> в новой игровой зоне, которую установил семестр назад МКС-Банк!</div>"
+    )
+    html = wrap_page(
+        "Куда пропадают студенты во время пар?",
+        "Сопоставление пропусков занятий с логами кампуса: Wi-Fi игровой зоны МКС-Банка, столовая, библиотека и коворкинг.",
+        "Кейс 4 · Финал расследования декана",
+        build_campus_svg(enriched),
+        summary,
+    )
+    html_path = WORK_DIR / "chart_campus_investigation.html"
+    pdf_path = WORK_DIR / "chart_campus_investigation.pdf"
+    html_path.write_text(html, encoding="utf-8")
+    ok, info = html_to_pdf(html_path, pdf_path)
+    if ok:
+        print(f"OK PDF: {pdf_path}")
+    else:
+        print(f"WARN PDF не создан ({info}), HTML: {html_path}", file=sys.stderr)
+
+
+def print_discover(stats):
+    files, enriched = load_campus_stats(stats)
+    print("Найдены дополнительные таблицы по кампусу в 04-four-faculties/data/campus_logs/:")
+    print("  - library_visits.csv          — посещения библиотеки во время пар")
+    print("  - canteen_visits.csv          — посещения столовой во время пар")
+    print("  - coworking_visits.csv        — посещения коворкинга во время пар")
+    print("  - wifi_mks_bank_gamezone.csv  — подключения к Wi-Fi новой игровой зоны МКС-Банка (MKS-Bank-GameZone-5G)")
+    print("\nСопоставление с пропусками пар по факультетам:")
+    for s in enriched:
+        print(
+            f"  {s['id']} ({s['name']}): пропуск пар={s['missed_pct']:.1f}% | "
+            f"Wi-Fi игровой зоны МКС-Банка={s['wifi_pct']:.1f}% | "
+            f"столовая={s['canteen_pct']:.1f}%, библиотека={s['library_pct']:.1f}%, коворкинг={s['coworking_pct']:.1f}%"
+        )
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--inspect", action="store_true", help="Показать все столбцы посещаемости и цифры")
-    parser.add_argument("--mode", choices=["university", "paired"], help="Тип гистограммы (university или paired)")
+    parser.add_argument("--discover", action="store_true", help="Найти дополнительные таблицы кампуса и сверить с прогулами")
+    parser.add_argument("--mode", choices=["university", "paired", "campus"], help="Тип гистограммы (university, paired или campus)")
     args = parser.parse_args()
 
     columns, stats = load_stats()
     if args.inspect:
         print_inspect(columns, stats)
+    if args.discover:
+        print_discover(stats)
     if args.mode == "university":
         render_university(stats)
     elif args.mode == "paired":
         render_paired(stats)
-    if not args.inspect and not args.mode:
+    elif args.mode == "campus":
+        render_campus(stats)
+    if not args.inspect and not args.discover and not args.mode:
         parser.print_help()
 
 
