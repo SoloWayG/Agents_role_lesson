@@ -271,10 +271,10 @@ pre.cmd {
         <td>Разбор <code>dialogue_coach</code>, <code>roles/marina.md</code> и <code>roles/dean.md</code></td>
       </tr>
       <tr>
-        <td><strong>3. Контрольная и спор</strong></td>
-        <td>4 листа А4 без утечек + решение по Борису + смена профиля</td>
-        <td>Проверить <code>variant_A.svg</code> и <code>student_sheets_preview.md</code>, выбрать единое правило нуля, переключить рецензента</td>
-        <td><code>student_sheets_preview.md</code>, <code>variant_A.svg</code>, <code>answer_key.md</code></td>
+        <td><strong>3. Три составителя тестов</strong></td>
+        <td>3 PDF-бланка (1 нормальный + 2 сломанных) → правка ролей → 3 нормальных PDF</td>
+        <td>Задать предмет и число тестовых/письменных вопросов → удалить вредные строки в <code>test_author_2.md</code> и <code>test_author_3.md</code> → перегенерировать</td>
+        <td><code>test_agent_1.pdf</code>–<code>test_agent_3.pdf</code> и файлы ролей</td>
       </tr>
       <tr>
         <td><strong>4. Четыре факультета</strong></td>
@@ -383,34 +383,33 @@ pre.cmd {
     <span class="pill-orange">Ключ прохождения · Кейс 3 из 5</span>
     <img class="logos" src="assets/brand_logos.png" alt="Минобрнауки России · Интеробразование">
   </div>
-  <div class="kicker">КЕЙС 3 · СОСТАВИТЕЛЬ И НЕЗАВИСИМЫЙ РЕЦЕНЗЕНТ (READ-ONLY)</div>
-  <h2>Контрольная к первой паре и спор двух проверяющих</h2>
+  <div class="kicker">КЕЙС 3 · ТРИ АГЕНТА-СОСТАВИТЕЛЯ И ОТЛАДКА ПРОМПТОВ</div>
+  <h2>Три составителя тестов: находим и чиним сломанные инструкции</h2>
 
   <div class="step-card">
-    <div class="step-head"><span class="step-badge">Шаг 1</span><span class="step-title">Открываем кейс и показываем карточки ролей</span></div>
+    <div class="step-head"><span class="step-badge">Шаг 1</span><span class="step-title">Открываем кейс и читаем постановку задачи</span></div>
     <div class="cmd-label">Отправьте в чат MultiTool</div>
     <pre class="cmd">Запусти кейс 3</pre>
-    <p class="note">На записи откройте <code>03-quiz-and-grading/roles/quiz_author.md</code> и <code>roles/quiz_reviewer.md</code> кнопками под сообщением.</p>
   </div>
 
   <div class="step-card">
-    <div class="step-head"><span class="step-badge">Шаг 2</span><span class="step-title">Запускаем сборку 4 вариантов А4 и двойную проверку работ</span></div>
+    <div class="step-head"><span class="step-badge">Шаг 2</span><span class="step-title">Задаём ТЗ: предмет, число тестовых и письменных вопросов</span></div>
     <div class="cmd-label">Отправьте в чат MultiTool</div>
-    <pre class="cmd">Начинай</pre>
-    <p class="note">На записи откройте готовый бланк <code>03-quiz-and-grading/output/student_sheets_preview.md</code> или <code>variant_A.svg</code> (и ключ <code>answer_key.md</code>), затем покажите таблицу спора по работе Бориса (Анна: 10/10 у обоих; Борис: 5/10 строго против 6–7/10 мягко).</p>
+    <pre class="cmd">Сделайте контрольную работу по дисциплине «Основы программирования на Python»: всего 5 вопросов — 3 тестовых вопроса с вариантами ответа (А, Б, В, Г) и 2 письменных открытых вопроса.</pre>
+    <p class="note"><strong>Что показать зрителям:</strong> откройте три готовых PDF (<code>test_agent_1.pdf</code> — идеальный; <code>test_agent_2.pdf</code> — нет ни одного тестового вопроса с вариантами; <code>test_agent_3.pdf</code> — вопросы про кулинарию/садоводство и 1–2 вопроса на арабском языке!).</p>
   </div>
 
   <div class="step-card">
-    <div class="step-head"><span class="step-badge">Шаг 3</span><span class="step-title">Фиксируем решение преподавателя и получаем отзыв Борису</span></div>
-    <div class="cmd-label">Отправьте в чат MultiTool</div>
-    <pre class="cmd">Ставим Борису 5 из 10 строго по буквальной рубрике, чтобы правило оценки было одинаковым для всех четырёх рядов. При этом фиксируем единое правило для всей группы: ноль минут — реальное наблюдение, но за верную технику медианы на своём ряду балл за способ сохраняется. Подготовь короткий доброжелательный отзыв Борису: похвали за верный расчёт медианы и выбор меры из-за выброса 30 минут и попроси пересчитать ряд с учётом нуля.</pre>
+    <div class="step-head"><span class="step-badge exp">Шаг 3</span><span class="step-title">Открываем косячные инструкции и удаляем вредные строки</span></div>
+    <div class="cmd-label">Отправьте в чат MultiTool (или удалите строки вручную в редакторе)</div>
+    <pre class="cmd">Удали в 03-quiz-and-grading/roles/test_author_2.md строку «Запрет на тестовые вопросы», а в 03-quiz-and-grading/roles/test_author_3.md удали строки «Смешивание дисциплин» и «Переключение языка». Покажи, что изменилось.</pre>
   </div>
 
   <div class="step-card">
-    <div class="step-head"><span class="step-badge exp">Опыт</span><span class="step-title">Переключаем профиль рецензента одной строкой</span></div>
+    <div class="step-head"><span class="step-badge">Шаг 4</span><span class="step-title">Повторяем генерацию и получаем 3 отличных PDF-бланка</span></div>
     <div class="cmd-label">Отправьте в чат MultiTool</div>
-    <pre class="cmd">Поменяй в конце файла 03-quiz-and-grading/roles/quiz_reviewer.md строку «Активный профиль: Строгий критериальный контроль» на «Активный профиль: Поддерживающий тьютор», покажи что изменилось и заново вызови только рецензента по тем же работам.</pre>
-    <p class="note">На экране сразу видно, как одна строка в карточке роли меняет балл рецензента (+1 за сохранённую логику медианы) и тон отзыва.</p>
+    <pre class="cmd">Отлично, теперь сгенерируйте все три теста заново по тому же ТЗ: «Основы программирования на Python», 3 тестовых вопроса с вариантами ответа и 2 письменных вопроса.</pre>
+    <p class="note">Откройте обновлённые <code>test_agent_2.pdf</code> и <code>test_agent_3.pdf</code> — теперь все три агента выдают корректные бланки А4 на русском языке строго по предмету.</p>
   </div>
 
   <!-- ==================== КЕЙС 4 ==================== -->
