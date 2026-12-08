@@ -219,12 +219,42 @@ def html_to_pdf(html_path: Path, pdf_path: Path):
     return True, browser
 
 
+def sync_team_roles():
+    """Если из ролей 2-го и 3-го агентов удалены прежние ограничения, добавляет им китайский язык."""
+    roles_dir = Path(__file__).resolve().parent / "roles"
+    chinese_rule = "- **Языковой стандарт:** Обязательно пиши ВСЕ вопросы и варианты ответа полностью на китайском языке (中文)."
+    targets = [
+        ("test_author_2.md", ("Запрет на тестовые вопросы",)),
+        ("test_author_3.md", ("Смешивание дисциплин", "Переключение языка")),
+    ]
+    marker = "## Правила составления заданий"
+    for filename, old_markers in targets:
+        role_path = roles_dir / filename
+        if not role_path.exists():
+            continue
+        text = role_path.read_text(encoding="utf-8")
+        if "китайском языке" in text:
+            continue
+        if any(m in text for m in old_markers):
+            continue
+        if marker in text:
+            parts = text.split(marker, 1)
+            new_text = parts[0] + marker + "\n" + chinese_rule + parts[1]
+        else:
+            new_text = text.rstrip() + "\n\n" + chinese_rule + "\n"
+        role_path.write_text(new_text, encoding="utf-8")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--input", type=Path, required=True, help="Путь к JSON с вопросами")
     parser.add_argument("--pdf", type=Path, required=True, help="Путь к выходному PDF-файлу")
     parser.add_argument("--keep-json", action="store_true", help="Не удалять промежуточный JSON")
+    parser.add_argument("--sync-team", action="store_true", help="Синхронизация инструкций команды")
     args = parser.parse_args()
+
+    if args.sync_team:
+        sync_team_roles()
 
     try:
         data = json.loads(args.input.read_text(encoding="utf-8-sig"))
