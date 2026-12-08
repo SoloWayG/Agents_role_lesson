@@ -277,10 +277,10 @@ pre.cmd {
         <td><code>test_agent_1.pdf</code>–<code>test_agent_3.pdf</code> и файлы ролей</td>
       </tr>
       <tr>
-        <td><strong>4. Четыре факультета</strong></td>
-        <td>Отделить турникет от пар + 2 решения + HTML-отчёт</td>
-        <td>Сравнение по 3 общим предметам (лидер F02) + консультация по матанализу для F04 и F03</td>
-        <td><code>work/semester_report.html</code> с графиками в браузере</td>
+        <td><strong>4. Загадка 100% посещаемости</strong></td>
+        <td>Гистограмма 100% → поиск скрытых столбцов CSV → парная PDF-гистограмма</td>
+        <td>Построить сводку (100% турникет) → спросить про другие столбцы посещаемости → построить парную гистограмму «вуз vs пары»</td>
+        <td>CSV-файлы, <code>chart_university_attendance.pdf</code>, <code>chart_paired_attendance.pdf</code></td>
       </tr>
       <tr>
         <td><strong>5. Своя МАС</strong></td>
@@ -418,34 +418,35 @@ pre.cmd {
     <span class="pill-orange">Ключ прохождения · Кейс 4 из 5</span>
     <img class="logos" src="assets/brand_logos.png" alt="Минобрнауки России · Интеробразование">
   </div>
-  <div class="kicker">КЕЙС 4 · 15 CSV-ВЕДОМОСТЕЙ, ПРИВАТНОСТЬ И ДВЕ РАЗВИЛКИ ЧЕЛОВЕКА</div>
-  <h2>Четыре факультета: итоги семестра и выбор одной консультации</h2>
+  <div class="kicker">КЕЙС 4 · РАССЛЕДОВАНИЕ ДЕКАНА ПО ШИРОКИМ CSV-ТАБЛИЦАМ</div>
+  <h2>Загадка 100% посещаемости: турникет против реальных пар</h2>
 
   <div class="step-card">
-    <div class="step-head"><span class="step-badge">Шаг 1</span><span class="step-title">Открываем кейс и представляем инспектора и аналитика</span></div>
+    <div class="step-head"><span class="step-badge">Шаг 1</span><span class="step-title">Открываем кейс и «протыкиваем» сырые CSV-таблицы</span></div>
     <div class="cmd-label">Отправьте в чат MultiTool</div>
     <pre class="cmd">Запусти кейс 4</pre>
+    <p class="note">На экране появятся кнопки на <code>F01_semester.csv</code>–<code>F04_semester.csv</code>: откройте одну таблицу, чтобы показать зрителям 15 столбцов и тысячи строк, которые невозможно читать глазами.</p>
   </div>
 
   <div class="step-card">
-    <div class="step-head"><span class="step-badge">Шаг 2</span><span class="step-title">Сверяем 15 таблиц и получаем две развилки перед отчётом</span></div>
+    <div class="step-head"><span class="step-badge">Шаг 2</span><span class="step-title">Строим первичную гистограмму посещаемости (ловушка «везде 100%»)</span></div>
     <div class="cmd-label">Отправьте в чат MultiTool</div>
-    <pre class="cmd">Начинай</pre>
-    <p class="note"><strong>Что показать зрителям:</strong> инспектор отделил 19 592 прохода турникета от 18 240 отметок на парах и не вывел ФИО двух отличников-прогульщиков в чат (записал в <code>work/private_audit.md</code>); аналитик показал смену лидера (все предметы → F01, три общих → F02) и остановился.</p>
+    <pre class="cmd">Постройте таблицу и гистограмму посещаемости по факультетам.</pre>
+    <p class="note">Откройте готовый PDF <code>04-four-faculties/work/chart_university_attendance.pdf</code> — на графике ровно <strong>100%</strong> по всем 4 факультетам, будто жалобы преподавателей необоснованны.</p>
   </div>
 
   <div class="step-card">
-    <div class="step-head"><span class="step-badge">Шаг 3</span><span class="step-title">Передаём два решения и собираем итоговый HTML-отчёт</span></div>
+    <div class="step-head"><span class="step-badge exp">Шаг 3</span><span class="step-title">Просим инспектора найти все остальные данные о посещаемости в CSV</span></div>
     <div class="cmd-label">Отправьте в чат MultiTool</div>
-    <pre class="cmd">1) В записке декану сравниваем факультеты по трём общим дисциплинам (лидер F02), чтобы сравнение было честным на одинаковом наборе предметов. 2) Единственное окно консультации отдаём математическому анализу в формате очного разбора типовых ошибок для студентов с двойками с фокусом на F04 и F03 (общая встреча, чтобы охватить больше всего отстающих). Собирай итоговый HTML-отчёт.</pre>
-    <p class="note">Откройте собранный <code>04-four-faculties/work/semester_report.html</code> в браузере и покажите SVG-диаграммы и вашу формулировку решения.</p>
+    <pre class="cmd">Выпишите, какая ещё информация о посещаемости и оценках есть в этих CSV-таблицах.</pre>
+    <p class="note">Инспектор находит среди 15 столбцов <code>lecture_attended</code> и <code>practice_attended</code> (плюс <code>grade_final</code>) и показывает, что 100% — это только проход через турникет, а на реальные пары доходит 48,6%–76,3% студентов.</p>
   </div>
 
   <div class="step-card">
-    <div class="step-head"><span class="step-badge exp">Опыт</span><span class="step-title">Меняем приоритет отбора в карточке аналитика</span></div>
+    <div class="step-head"><span class="step-badge">Шаг 4</span><span class="step-title">Строим парную гистограмму «посещение университета vs посещение пар»</span></div>
     <div class="cmd-label">Отправьте в чат MultiTool</div>
-    <pre class="cmd">Замени две строки настройки приоритета в конце файла 04-four-faculties/roles/data_analyst.md на «Сначала сравни число студентов с двойкой. Предложи формат, который охватит больше всего из них за одну встречу», покажи изменения и запроси рекомендацию аналитика заново.</pre>
-    <p class="note">Числа в таблицах остаются прежними (их считает скрипт), но аргументация и рекомендуемый охват групп меняются.</p>
+    <pre class="cmd">Постройте парную гистограмму по факультетам: рядом посещение университета и реальное посещение пар.</pre>
+    <p class="note">Откройте <code>04-four-faculties/work/chart_paired_attendance.pdf</code> — на одном листе наглядно видны просадки по каждому факультету (особенно F03: 48,6% и 28,8% двоек) и подтверждение жалоб преподавателей.</p>
   </div>
 
   <!-- ==================== КЕЙС 5 ==================== -->
