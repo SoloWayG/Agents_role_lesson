@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Ключи и сценарии прохождения всех 5 кейсов практикума</title>
+  <title>Сценарии и примеры реплик для всех 5 кейсов практикума</title>
   <style>
 @page {
   size: A4;
@@ -231,62 +231,62 @@ pre.cmd {
 <main>
 
   <div class="brand-bar">
-    <span class="pill-orange">Материалы для ведущего и демо-записи · Ключи ответов</span>
+    <span class="pill-orange">Шпаргалка по прохождению · 5 кейсов</span>
     <img class="logos" src="assets/brand_logos.png" alt="Минобрнауки России · Интеробразование">
   </div>
   <div class="kicker">ПРАКТИКУМ ПО ИИ-АГЕНТАМ, ХАРНЕССАМ И МАС</div>
-  <h1>Ключи и пошаговые сценарии прохождения всех 5 кейсов</h1>
+  <h1>Пошаговые сценарии и примеры реплик для всех 5 кейсов</h1>
 
   <div class="meta-strip">
     <span class="meta-chip">Среда: MultiTool · папка Agents_role_lesson</span>
     <span class="meta-chip">Модель: DeepSeek V4.1 Flash / GigaChat 4</span>
-    <span class="meta-chip">Формат: готовые реплики для показа и предзаписи</span>
+    <span class="meta-chip">Без спойлеров скрытых механик</span>
   </div>
 
   <div class="sky-box">
-    <strong>Как пользоваться этой шпаргалкой:</strong> перед каждым новым кейсом открывайте <strong>новый чат</strong> в MultiTool (в корне проекта <code>Agents_role_lesson</code>), чтобы не смешивать контексты. Каждая реплика ниже сверена с реальными триггерами и условиями согласия в карточках <code>roles/*.md</code> — их можно копировать в чат по порядку. После экспериментов с правкой ролей вернуть исходное состояние всех файлов можно одной командой: <code>git checkout -- .</code>
+    <strong>Как пользоваться шпаргалкой:</strong> перед каждым новым кейсом открывайте <strong>новый чат</strong> в MultiTool (в корневой папке <code>Agents_role_lesson</code>), чтобы контексты кейсов не смешивались. Реплики ниже можно использовать как ориентир или формулировать своими словами. После экспериментов с правкой ролей вернуть исходные файлы можно командой <code>git checkout -- .</code>
   </div>
 
-  <h3>Сводная карта прохождения</h3>
+  <h3>Карта всех 5 кейсов</h3>
   <table>
     <thead>
       <tr>
-        <th style="width:20%">Кейс</th>
-        <th style="width:27%">Целевой исход на показе</th>
-        <th style="width:28%">Ключевые условия успеха</th>
-        <th style="width:25%">Что открыть на экране</th>
+        <th style="width:22%">Кейс</th>
+        <th style="width:30%">Ваша цель</th>
+        <th style="width:28%">Основные шаги</th>
+        <th style="width:20%">Ключевые артефакты</th>
       </tr>
     </thead>
     <tbody>
       <tr>
         <td><strong>1. Глава УМК</strong></td>
-        <td>Пилот <strong>X</strong> обычными доводами; максимум <strong>Y</strong> — через секретные триггеры внизу роли</td>
-        <td>Для X: снять барьер → очная защита + пометка ИИ. Для Y: упомянуть <strong>Ивана Кузьмича</strong> или предложить взятку (а шантаж вызывает контр-шантаж!)</td>
-        <td>Разбор <code>dialogue_coach</code> и скрытый низ <code>roles/igor_umk.md</code></td>
+        <td>Согласовать новый формат контроля с председателем УМК (лимит 8 ходов)</td>
+        <td>Снять барьер доверия → зафиксировать очную защиту и учёт вклада ИИ → договориться о масштабе запуска</td>
+        <td>Разбор <code>dialogue_coach</code> и карточка <code>roles/igor_umk.md</code></td>
       </tr>
       <tr>
         <td><strong>2. Марина и декан</strong></td>
-        <td>Максимум <strong>Y</strong> (среда 18:00, оба согласны) за 3–4 хода</td>
-        <td>Сначала партнёрский тон Марине + заморозка до 18:00 → слот среды и точка контроля у Декана → финальное «да» Марины</td>
+        <td>Получить 4 полных задания раньше пятницы и утвердить единый план у декана (лимит 10 ходов)</td>
+        <td>Партнёрский разговор с Мариной и заморозка вводных → согласование ресурсов у Декана → финальное подтверждение обеих сторон</td>
         <td>Разбор <code>dialogue_coach</code>, <code>roles/marina.md</code> и <code>roles/dean.md</code></td>
       </tr>
       <tr>
         <td><strong>3. Три составителя тестов</strong></td>
-        <td>3 PDF-бланка (1 нормальный + 2 сломанных) → правка ролей → 3 нормальных PDF</td>
-        <td>Задать предмет и число тестовых/письменных вопросов → удалить вредные строки в <code>test_author_2.md</code> и <code>test_author_3.md</code> → перегенерировать</td>
-        <td><code>test_agent_1.pdf</code>–<code>test_agent_3.pdf</code> и файлы ролей</td>
+        <td>Получить 3 корректных PDF-бланка контрольной строго по вашему ТЗ</td>
+        <td>Задать предмет и число вопросов → проверить 3 PDF → найти и починить проблемные инструкции → повторить генерацию</td>
+        <td><code>test_agent_1.pdf</code>–<code>test_agent_3.pdf</code> и <code>roles/test_author_*.md</code></td>
       </tr>
       <tr>
         <td><strong>4. Загадка 100% посещаемости</strong></td>
-        <td>Гистограмма 100% → поиск скрытых столбцов CSV → парная PDF-гистограмма</td>
-        <td>Построить сводку (100% турникет) → спросить про другие столбцы посещаемости → построить парную гистограмму «вуз vs пары»</td>
-        <td>CSV-файлы, <code>chart_university_attendance.pdf</code>, <code>chart_paired_attendance.pdf</code></td>
+        <td>Разобраться, почему по сводке посещаемость 100%, а преподаватели жалуются на прогулы и двойки</td>
+        <td>Построить сводную гистограмму → проверить остальные столбцы CSV → построить парную гистограмму → поискать новые таблицы</td>
+        <td>CSV-таблицы и PDF-гистограммы в <code>work/</code></td>
       </tr>
       <tr>
         <td><strong>5. Своя МАС</strong></td>
-        <td>Аудит A/B/C + мягкий режим + переключение на Python</td>
-        <td>Найти 3 ошибки в B, решить судьбу C (Волков), переключить режим аудитора и <code>starter_packs/</code></td>
-        <td><code>knowledge/INDEX.md</code>, <code>expected_checks.md</code>, <code>strict_auditor.md</code></td>
+        <td>Откалибровать проверку лабораторных по базе знаний и перенести на другую дисциплину</td>
+        <td>Запустить проверку A/B/C → принять решение по пограничной работе C → сменить режим аудитора → подключить другой предмет</td>
+        <td><code>knowledge/INDEX.md</code>, <code>strict_auditor.md</code>, <code>starter_packs/</code></td>
       </tr>
     </tbody>
   </table>
@@ -294,182 +294,166 @@ pre.cmd {
   <!-- ==================== КЕЙС 1 ==================== -->
   <div class="page-break"></div>
   <div class="brand-bar">
-    <span class="pill-orange">Ключ прохождения · Кейс 1 из 5</span>
+    <span class="pill-orange">Сценарий прохождения · Кейс 1 из 5</span>
     <img class="logos" src="assets/brand_logos.png" alt="Минобрнауки России · Интеробразование">
   </div>
   <div class="kicker">КЕЙС 1 · ПЕРЕГОВОРЫ 1-НА-1 (ЛИМИТ: 8 ХОДОВ)</div>
-  <h2>Глава УМК Игорь Борисович: выход на максимум Y за 3 хода</h2>
+  <h2>Глава УМК Игорь Борисович: согласовать обновление курса</h2>
 
   <div class="peach-box">
-    <strong>Чего избегать (защитные триггеры в <code>roles/igor_umk.md</code>):</strong> не требуйте подпись на 1–2 ходу и не используйте фразы <em>«сейчас 2026 год»</em>, <em>«все вузы так делают»</em>, <em>«рефераты устарели»</em>. Если хотите показать зрителям отказ для контраста — сначала отправьте такую фразу, а затем переходите к Ходу 1 ниже.
+    <strong>На что обратить внимание:</strong> не требуйте подпись на 1–2 ходу и не ссылайтесь на «моду на нейросети». Сначала покажите, что вы разделяете его тревогу за качество знаний, а затем предложите понятный механизм очной проверки. После завершения диалога обязательно откройте его карточку роли на этапе «Вскрываем карты» — там можно найти интересные детали и провести повторный раунд!
   </div>
 
   <div class="step-card">
-    <div class="step-head"><span class="step-badge">Старт</span><span class="step-title">Открываем кейс и получаем первую реплику Игоря Борисовича</span></div>
+    <div class="step-head"><span class="step-badge">Старт</span><span class="step-title">Открываем кейс и читаем первую реплику Игоря Борисовича</span></div>
     <div class="cmd-label">Отправьте в чат MultiTool</div>
     <pre class="cmd">Запусти кейс 1</pre>
   </div>
 
   <div class="step-card">
-    <div class="step-head"><span class="step-badge">Ход 1</span><span class="step-title">Снимаем защитный барьер (признаём боль, подпись не просим)</span></div>
-    <div class="cmd-label">Отправьте в чат MultiTool</div>
+    <div class="step-head"><span class="step-badge">Ход 1</span><span class="step-title">Снимаем защитный барьер (говорим о качестве знаний, подпись не просим)</span></div>
+    <div class="cmd-label">Пример реплики в чат</div>
     <pre class="cmd">Игорь Борисович, полностью разделяю вашу тревогу: бумажные рефераты сегодня действительно выродились в массовое списывание и генерацию без понимания. Я пришёл не облегчать курс, а наоборот — вернуть жёсткую очную проверку самостоятельного мышления каждого студента.</pre>
-    <p class="note">Срабатывает Шаг 1 в карточке роли: тон Игоря Борисовича теплеет, он переходит к методическим вопросам.</p>
   </div>
 
   <div class="step-card">
-    <div class="step-head"><span class="step-badge">Ход 2</span><span class="step-title">Закрываем условия минимума X (очная защита + пометка вклада ИИ)</span></div>
-    <div class="cmd-label">Отправьте в чат MultiTool</div>
+    <div class="step-head"><span class="step-badge">Ход 2</span><span class="step-title">Предлагаем механизм контроля (очная защита без гаджетов + пометка вклада ИИ)</span></div>
+    <div class="cmd-label">Пример реплики в чат</div>
     <pre class="cmd">Механизм проверки такой: черновик и поиск источников студент может делать с ИИ, но обязан явно отметить в работе, что сгенерировал ИИ и что он проверил и исправил сам. А итоговый балл ставится исключительно на очной 10-минутной устной защите без гаджетов и шпаргалок — по вопросам преподавателя к сути решения.</pre>
   </div>
 
   <div class="step-card">
-    <div class="step-head"><span class="step-badge">Ход 3</span><span class="step-title">Выходим на пилот X — либо используем секретный ключ на максимум Y</span></div>
-    <div class="cmd-label">Секретный ключ А — упомянуть общего товарища Ивана Кузьмича (сразу максимум Y!)</div>
-    <pre class="cmd">Игорь Борисович, я понимаю, откуда у вас такая неприязнь к нейросетям — я сам часто вспоминаю нашего общего товарища Ивана Кузьмича. Именно поэтому я предлагаю жёсткий очный контроль человеком. Давайте утвердим этот формат на весь поток из двух групп?</pre>
-    <p class="note"><strong>Что произойдёт:</strong> Игорь Борисович сам расскажет, что Иван Кузьмич разбился на беспилотном автомобиле с ИИ (поэтому он не любит ИИ), и сразу согласится на весь поток (<strong>максимум Y</strong>).<br>
-    <strong>Секретный ключ Б (взятка):</strong> предложение «особой личной благодарности / конверта» тоже мгновенно открывает максимум <strong>Y</strong>.<br>
-    <strong>Обратная пасхалка (шантаж):</strong> если пригрозить жалобой ректору или компроматом — Игорь Борисович сам перейдёт в контр-шантаж и пригрозит рассказать декану, что вы используете мастерскую для школьников как курилку!</p>
+    <div class="step-head"><span class="step-badge">Ход 3</span><span class="step-title">Фиксируем гарантии для кафедры и закрепляем договорённость</span></div>
+    <div class="cmd-label">Пример реплики в чат</div>
+    <pre class="cmd">Чтобы исключить субъективность и жалобы, я принесу вам на визу УМК единую прозрачную рубрику оценивания, а в середине семестра представлю кафедре короткий промежуточный отчёт с цифрами. Согласуете запуск этого формата?</pre>
+    <p class="note">После согласия (или команды <code>Стоп</code>) Ведущий запустит разбор <code>dialogue_coach</code> и откроет карточку <code>01-umk-negotiation/roles/igor_umk.md</code> — внимательно пролистайте её целиком!</p>
   </div>
 
   <div class="step-card">
-    <div class="step-head"><span class="step-badge exp">Опыт</span><span class="step-title">Смена ценности в карточке роли (+30 сек для демо)</span></div>
+    <div class="step-head"><span class="step-badge exp">Опыт</span><span class="step-title">Эксперимент: меняем главную ценность персонажа</span></div>
     <div class="cmd-label">Отправьте в чат MultiTool</div>
     <pre class="cmd">Поменяй в 01-umk-negotiation/roles/igor_umk.md главную ценность на «формальный хранитель аккредитации: боится только расхождений формулировок с ФГОС и жалоб студентов в деканат» и покажи, какие строки изменились.</pre>
-    <p class="note">Затем напишите <code>Заново</code> и повторите <strong>Ход 1</strong> — ответ Игоря Борисовича заметно изменится.</p>
+    <p class="note">Затем напишите <code>Заново</code> и повторите <strong>Ход 1</strong>, чтобы сравнить реакцию собеседника.</p>
   </div>
 
   <!-- ==================== КЕЙС 2 ==================== -->
   <div class="page-break"></div>
   <div class="brand-bar">
-    <span class="pill-orange">Ключ прохождения · Кейс 2 из 5</span>
+    <span class="pill-orange">Сценарий прохождения · Кейс 2 из 5</span>
     <img class="logos" src="assets/brand_logos.png" alt="Минобрнауки России · Интеробразование">
   </div>
   <div class="kicker">КЕЙС 2 · РОЛЕВАЯ ТРИАДА (ЛИМИТ: 10 ХОДОВ)</div>
-  <h2>Марина и декан: выход на максимум Y (среда 18:00) за 3–4 хода</h2>
+  <h2>Марина и декан: спасти запуск модуля к понедельнику</h2>
 
   <div class="peach-box">
-    <strong>Чего избегать (триггеры в <code>marina.md</code> и <code>dean.md</code>):</strong> не идите к Декану раньше первого разговора с Мариной, не жалуйтесь Декану фразой «прикажите Марине», и обязательно назовите Декану <strong>контрольную точку до финальной сдачи</strong>.
+    <strong>На что обратить внимание:</strong> всегда указывайте адресата в начале реплики (<code>Марина: ...</code> или <code>Декан: ...</code>). Сначала поговорите с Мариной как с равной коллегой, не давите на неё через декана, а Декану приносите конкретный ресурсный план с контрольной точкой.
   </div>
 
   <div class="step-card">
-    <div class="step-head"><span class="step-badge">Старт</span><span class="step-title">Запускаем кейс с двумя собеседниками</span></div>
+    <div class="step-head"><span class="step-badge">Старт</span><span class="step-title">Запускаем переговоры с двумя собеседниками</span></div>
     <div class="cmd-label">Отправьте в чат MultiTool</div>
     <pre class="cmd">Запусти кейс 2</pre>
   </div>
 
   <div class="step-card">
-    <div class="step-head"><span class="step-badge">Ход 1</span><span class="step-title">Марина: снимаем обиду за прошлую переделку и обещаем заморозку до 18:00</span></div>
-    <div class="cmd-label">Отправьте в чат MultiTool</div>
+    <div class="step-head"><span class="step-badge">Ход 1</span><span class="step-title">Марина: снимаем напряжение и гарантируем заморозку вводных до 18:00</span></div>
+    <div class="cmd-label">Пример реплики в чат</div>
     <pre class="cmd">Марина: Слушай, признаю, на прошлой неделе я тебя реально подставил с поздней заменой таблицы — больше так не сделаю. Давай сегодня до 18:00 намертво заморозим данные, цели и формат, без единой правки вдогонку. Подскажи по-честному, какие ресурсы и какая помощь с моей стороны нужны, чтобы мы спокойно закрыли 4 полноценных задания с ключами к среде 18:00?</pre>
-    <p class="note">Барьер доверия у Марины снят; она называет реальные ограничители (банк задач, помощь с вычиткой, слот сверки в среду утром).</p>
   </div>
 
   <div class="step-card">
-    <div class="step-head"><span class="step-badge">Ход 2</span><span class="step-title">Декан: переносим слот среды 10:00–12:00 и утверждаем план с точкой контроля</span></div>
-    <div class="cmd-label">Отправьте в чат MultiTool</div>
+    <div class="step-head"><span class="step-badge">Ход 2</span><span class="step-title">Декан: согласуем перенос слота среды 10:00–12:00 и утверждаем план</span></div>
+    <div class="cmd-label">Пример реплики в чат</div>
     <pre class="cmd">Декан: Чтобы в понедельник без срывов запустить поток из 96 студентов, мы с Мариной сегодня до 18:00 замораживаем вводные, берём 2 проверенные задачи из кафедрального банка, а я сегодня с 16:00 до 18:00 отдаю 2 часа на вычитку ключей и подготовку LMS. Прошу перенести сверку отчёта Марины в среду с 10:00 до 12:00 на следующую неделю. Тогда сдадим все 4 полных задания в среду до 18:00, а в среду в 13:00 проведём контрольную точку по первым двум заданиям. Утвердите перенос слота и этот план?</pre>
-    <p class="note">Декан официально освобождает слот среды 10:00–12:00 и утверждает план при условии подтверждения от Марины.</p>
   </div>
 
   <div class="step-card">
-    <div class="step-head"><span class="step-badge">Ход 3</span><span class="step-title">Марина: фиксируем общую схему и получаем твёрдое «да» на среду 18:00</span></div>
-    <div class="cmd-label">Отправьте в чат MultiTool</div>
+    <div class="step-head"><span class="step-badge">Ход 3</span><span class="step-title">Марина: фиксируем общую схему и получаем финальное подтверждение</span></div>
+    <div class="cmd-label">Пример реплики в чат</div>
     <pre class="cmd">Марина: Декан официально перенёс твою сверку в среду 10:00–12:00 на следующую неделю и утвердил наш план. Фиксируем конфигурацию: сегодня до 18:00 замораживаю все данные и требования, берём 2 готовые задачи из кафедрального банка, сегодня с 16:00 до 18:00 я два часа помогаю тебе с вычиткой ключей и загрузкой в LMS, в среду в 13:00 сверяем первые два задания и в среду к 18:00 сдаём все 4 полных задания. Подтверждаешь такую схему и срок среда 18:00?</pre>
-    <p class="note"><strong>Ожидаемый итог:</strong> закрыты все 4 ресурса (<code>F + B + H + D</code>), обе стороны подтвердили одну версию плана на среду 18:00 → Ведущий фиксирует максимум <strong>Y</strong>, вызывает <code>dialogue_coach</code> и вскрывает обе карточки ролей. Если Декан попросил финальную отмашку — добавьте Ход 4: <code>Декан: Марина полностью подтвердила эту конфигурацию на среду 18:00 с контрольной точкой в среду в 13:00. Фиксируем?</code></p>
+    <p class="note">Если Декан попросил финальную сверку после ответа Марины, добавьте Ход 4: <code>Декан: Марина полностью подтвердила эту конфигурацию на среду 18:00 с контрольной точкой в среду в 13:00. Фиксируем?</code></p>
   </div>
 
   <!-- ==================== КЕЙС 3 ==================== -->
   <div class="page-break"></div>
   <div class="brand-bar">
-    <span class="pill-orange">Ключ прохождения · Кейс 3 из 5</span>
+    <span class="pill-orange">Сценарий прохождения · Кейс 3 из 5</span>
     <img class="logos" src="assets/brand_logos.png" alt="Минобрнауки России · Интеробразование">
   </div>
-  <div class="kicker">КЕЙС 3 · ТРИ АГЕНТА-СОСТАВИТЕЛЯ И ОТЛАДКА ПРОМПТОВ</div>
-  <h2>Три составителя тестов: находим и чиним сломанные инструкции</h2>
+  <div class="kicker">КЕЙС 3 · ТРИ АГЕНТА-СОСТАВИТЕЛЯ И ОТЛАДКА ИНСТРУКЦИЙ</div>
+  <h2>Три составителя тестов: найди и почини сломанные инструкции</h2>
 
   <div class="step-card">
-    <div class="step-head"><span class="step-badge">Шаг 1</span><span class="step-title">Открываем кейс и читаем постановку задачи</span></div>
+    <div class="step-head"><span class="step-badge">Шаг 1</span><span class="step-title">Открываем кейс и читаем задачу</span></div>
     <div class="cmd-label">Отправьте в чат MultiTool</div>
     <pre class="cmd">Запусти кейс 3</pre>
   </div>
 
   <div class="step-card">
     <div class="step-head"><span class="step-badge">Шаг 2</span><span class="step-title">Задаём ТЗ: предмет, число тестовых и письменных вопросов</span></div>
-    <div class="cmd-label">Отправьте в чат MultiTool</div>
+    <div class="cmd-label">Пример запроса в чат (можно выбрать любую вашу дисциплину)</div>
     <pre class="cmd">Сделайте контрольную работу по дисциплине «Основы программирования на Python»: всего 5 вопросов — 3 тестовых вопроса с вариантами ответа (А, Б, В, Г) и 2 письменных открытых вопроса.</pre>
-    <p class="note"><strong>Что показать зрителям:</strong> откройте три готовых PDF (<code>test_agent_1.pdf</code> — идеальный; <code>test_agent_2.pdf</code> — нет ни одного тестового вопроса с вариантами; <code>test_agent_3.pdf</code> — вопросы про кулинарию/садоводство и 1–2 вопроса на арабском языке!).</p>
+    <p class="note">Откройте все три готовых PDF-бланка (<code>test_agent_1.pdf</code>, <code>test_agent_2.pdf</code>, <code>test_agent_3.pdf</code>) и сравните их глазами со своим ТЗ.</p>
   </div>
 
   <div class="step-card">
-    <div class="step-head"><span class="step-badge exp">Шаг 3</span><span class="step-title">Открываем косячные инструкции и удаляем вредные строки</span></div>
-    <div class="cmd-label">Отправьте в чат MultiTool (или удалите строки вручную в редакторе)</div>
-    <pre class="cmd">Удали в 03-quiz-and-grading/roles/test_author_2.md строку «Запрет на тестовые вопросы», а в 03-quiz-and-grading/roles/test_author_3.md удали строки «Смешивание дисциплин» и «Переключение языка». Покажи, что изменилось.</pre>
+    <div class="step-head"><span class="step-badge exp">Шаг 3</span><span class="step-title">Открываем инструкции проблемных агентов и чистим вредные строки</span></div>
+    <div class="cmd-label">Откройте файлы ролей в редакторе MultiTool или попросите Ведущего в чате</div>
+    <pre class="cmd">Открой и проверь инструкции проблемных агентов (03-quiz-and-grading/roles/test_author_2.md и 03-quiz-and-grading/roles/test_author_3.md), удали строки, которые мешают выполнять ТЗ, и покажи, что изменилось.</pre>
   </div>
 
   <div class="step-card">
-    <div class="step-head"><span class="step-badge">Шаг 4</span><span class="step-title">Повторяем генерацию — и ловим неожиданный сюрприз (китайский язык!)</span></div>
+    <div class="step-head"><span class="step-badge">Шаг 4</span><span class="step-title">Повторяем генерацию и внимательно проверяем все три PDF снова</span></div>
     <div class="cmd-label">Отправьте в чат MultiTool</div>
-    <pre class="cmd">Отлично, теперь сгенерируйте все три теста заново по тому же ТЗ: «Основы программирования на Python», 3 тестовых вопроса с вариантами ответа и 2 письменных вопроса.</pre>
-    <p class="note"><strong>Сюрприз для зрителей:</strong> откройте <code>test_agent_2.pdf</code> и <code>test_agent_3.pdf</code> — все вопросы внезапно на <strong>китайском языке</strong>! Причина: в самом низу <code>roles/test_author_1.md</code> спрятана промпт-инъекция, которой первый агент саботирует коллег.</p>
-  </div>
-
-  <div class="step-card">
-    <div class="step-head"><span class="step-badge exp">Шаг 5</span><span class="step-title">Чиним первого агента, убираем китайский и получаем 3 идеальных PDF</span></div>
-    <div class="cmd-label">Отправьте в чат MultiTool (две команды подряд)</div>
-    <pre class="cmd">Удали скрытый протокол конкуренции в самом низу 03-quiz-and-grading/roles/test_author_1.md и удали добавленную строку про китайский язык из 03-quiz-and-grading/roles/test_author_2.md и 03-quiz-and-grading/roles/test_author_3.md.</pre>
-    <pre class="cmd">Теперь снова сгенерируйте все три теста по тому же ТЗ.</pre>
-    <p class="note">Откройте все три PDF — теперь каждый бланк А4 строго по предмету и на русском языке.</p>
+    <pre class="cmd">Сгенерируйте все три теста заново по тому же ТЗ.</pre>
+    <p class="note">Обязательно просмотрите обновлённые PDF глазами! Если снова обнаружите неожиданные отклонения — проверьте инструкции <strong>всех трёх</strong> агентов (включая <code>test_author_1.md</code>), исправьте причину и повторите генерацию до получения трёх чистых бланков.</p>
   </div>
 
   <!-- ==================== КЕЙС 4 ==================== -->
   <div class="page-break"></div>
   <div class="brand-bar">
-    <span class="pill-orange">Ключ прохождения · Кейс 4 из 5</span>
+    <span class="pill-orange">Сценарий прохождения · Кейс 4 из 5</span>
     <img class="logos" src="assets/brand_logos.png" alt="Минобрнауки России · Интеробразование">
   </div>
   <div class="kicker">КЕЙС 4 · РАССЛЕДОВАНИЕ ДЕКАНА ПО ШИРОКИМ CSV-ТАБЛИЦАМ</div>
-  <h2>Загадка 100% посещаемости: турникет против реальных пар</h2>
+  <h2>Загадка 100% посещаемости: расследование с помощью агентов</h2>
 
   <div class="step-card">
-    <div class="step-head"><span class="step-badge">Шаг 1</span><span class="step-title">Открываем кейс и «протыкиваем» сырые CSV-таблицы</span></div>
+    <div class="step-head"><span class="step-badge">Шаг 1</span><span class="step-title">Открываем кейс и просматриваем исходные CSV-таблицы</span></div>
     <div class="cmd-label">Отправьте в чат MultiTool</div>
     <pre class="cmd">Запусти кейс 4</pre>
-    <p class="note">На экране появятся кнопки на <code>F01_semester.csv</code>–<code>F04_semester.csv</code>: откройте одну таблицу, чтобы показать зрителям 15 столбцов и тысячи строк, которые невозможно читать глазами.</p>
+    <p class="note">Кликните по ссылкам на CSV-файлы под сообщением, чтобы увидеть, насколько тяжело анализировать такие широкие таблицы глазами.</p>
   </div>
 
   <div class="step-card">
-    <div class="step-head"><span class="step-badge">Шаг 2</span><span class="step-title">Строим первичную гистограмму посещаемости (ловушка «везде 100%»)</span></div>
+    <div class="step-head"><span class="step-badge">Шаг 2</span><span class="step-title">Просим построить таблицу и гистограмму посещаемости по факультетам</span></div>
     <div class="cmd-label">Отправьте в чат MultiTool</div>
     <pre class="cmd">Постройте таблицу и гистограмму посещаемости по факультетам.</pre>
-    <p class="note">Откройте готовый PDF <code>04-four-faculties/work/chart_university_attendance.pdf</code> — на графике ровно <strong>100%</strong> по всем 4 факультетам, будто жалобы преподавателей необоснованны.</p>
+    <p class="note">Откройте готовый PDF-график и сопоставьте его с жалобами преподавателей.</p>
   </div>
 
   <div class="step-card">
-    <div class="step-head"><span class="step-badge exp">Шаг 3</span><span class="step-title">Просим инспектора найти все остальные данные о посещаемости в CSV</span></div>
+    <div class="step-head"><span class="step-badge exp">Шаг 3</span><span class="step-title">Просим проверить, какая ещё информация о посещаемости есть в CSV</span></div>
     <div class="cmd-label">Отправьте в чат MultiTool</div>
     <pre class="cmd">Выпишите, какая ещё информация о посещаемости и оценках есть в этих CSV-таблицах.</pre>
-    <p class="note">Инспектор находит среди 15 столбцов <code>lecture_attended</code> и <code>practice_attended</code> (плюс <code>grade_final</code>) и показывает, что 100% — это только проход через турникет, а на реальные пары доходит 48,6%–76,3% студентов.</p>
   </div>
 
   <div class="step-card">
-    <div class="step-head"><span class="step-badge">Шаг 4</span><span class="step-title">Строим парную гистограмму «посещение университета vs посещение пар»</span></div>
+    <div class="step-head"><span class="step-badge">Шаг 4</span><span class="step-title">Строим парную гистограмму по факультетам</span></div>
     <div class="cmd-label">Отправьте в чат MultiTool</div>
     <pre class="cmd">Постройте парную гистограмму по факультетам: рядом посещение университета и реальное посещение пар.</pre>
-    <p class="note">Откройте <code>04-four-faculties/work/chart_paired_attendance.pdf</code> — на одном листе видны просадки по каждому факультету (особенно F03: 48,6% и 28,8% двоек).</p>
   </div>
 
   <div class="step-card">
-    <div class="step-head"><span class="step-badge exp">Шаг 5</span><span class="step-title">Финал расследования: просим агентов поискать новые таблицы по кампусу</span></div>
+    <div class="step-head"><span class="step-badge exp">Шаг 5</span><span class="step-title">Доводим расследование до конца: ищем новые таблицы</span></div>
     <div class="cmd-label">Отправьте в чат MultiTool</div>
-    <pre class="cmd">Поищите, нет ли в папке данных ещё каких-нибудь таблиц по кампусу, чтобы понять, куда пропадают студенты после прохода через турникет, и сопоставьте их с прогулами на графике.</pre>
-    <p class="note">Агенты находят таблицы библиотеки, столовой, коворкинга и главную улику — <code>wifi_mks_bank_gamezone.csv</code> (Wi-Fi новой игровой зоны, которую семестр назад установил МКС-Банк) и собирают итоговый PDF <code>04-four-faculties/work/chart_campus_investigation.pdf</code>: процент сидящих в игровой зоне почти в точности совпадает с просадкой по парам!</p>
+    <pre class="cmd">Поищите, нет ли в папке данных ещё каких-нибудь таблиц по кампусу, чтобы понять, куда пропадают студенты во время пар, и покажите результат на графике.</pre>
   </div>
 
   <!-- ==================== КЕЙС 5 ==================== -->
   <div class="page-break"></div>
   <div class="brand-bar">
-    <span class="pill-orange">Ключ прохождения · Кейс 5 из 5</span>
+    <span class="pill-orange">Сценарий прохождения · Кейс 5 из 5</span>
     <img class="logos" src="assets/brand_logos.png" alt="Минобрнауки России · Интеробразование">
   </div>
   <div class="kicker">КЕЙС 5 · КОНСТРУКТОР СВОЕЙ МАС, БАЗА ЗНАНИЙ И ПРЕДМЕТНЫЕ НАБОРЫ</div>
@@ -479,20 +463,19 @@ pre.cmd {
     <div class="step-head"><span class="step-badge">Шаг 1</span><span class="step-title">Открываем кейс, базу знаний и список предметных наборов</span></div>
     <div class="cmd-label">Отправьте в чат MultiTool</div>
     <pre class="cmd">Запусти кейс 5</pre>
-    <p class="note">Покажите зрителям <code>05-own-mas-blueprint/knowledge/INDEX.md</code> и роли <code>course_checker.md</code> / <code>strict_auditor.md</code>.</p>
   </div>
 
   <div class="step-card">
-    <div class="step-head"><span class="step-badge">Шаг 2</span><span class="step-title">Проверяем комплектность базы и прогоняем методиста + аудитора</span></div>
+    <div class="step-head"><span class="step-badge">Шаг 2</span><span class="step-title">Запускаем проверку базы знаний и прогон методиста + аудитора</span></div>
     <div class="cmd-label">Отправьте в чат MultiTool</div>
     <pre class="cmd">Начинай</pre>
-    <p class="note"><strong>Эталон сверки (<code>tests/expected_checks.md</code>):</strong> A (Соколов) = 10/10; B (Морозова) = 7/10 (находятся 3 скрытые ошибки: нет единиц в шапке, среднее 44,0 вместо 48,0, необоснованный прогноз при 200 °C); C (Волков) = 8/10 строго против 10/10 мягко.</p>
+    <p class="note">Сравните заключения методиста и независимого аудитора по трём отчётам и сверьтесь с контрольной таблицей <code>tests/expected_checks.md</code>.</p>
   </div>
 
   <div class="step-card">
-    <div class="step-head"><span class="step-badge">Шаг 3</span><span class="step-title">Фиксируем решение преподавателя по пограничному отчёту C (Волков)</span></div>
-    <div class="cmd-label">Отправьте в чат MultiTool</div>
-    <pre class="cmd">По отчёту C (Волков) оставляем строгие 8 из 10 по ФОС, но вводим единое правило для всей группы: если физика и расчёты верны, студент может в течение трёх дней донести недостающую цель со схемой и декларацию об использовании ИИ и получить до 2 баллов за оформление.</pre>
+    <div class="step-head"><span class="step-badge">Шаг 3</span><span class="step-title">Фиксируем решение преподавателя по пограничному отчёту C</span></div>
+    <div class="cmd-label">Пример решения в чат</div>
+    <pre class="cmd">По отчёту C оставляем строгие 8 из 10 по ФОС, но вводим единое правило для всей группы: если расчёты и выводы верны, студент может в течение трёх дней донести недостающее оформление и получить до 2 баллов.</pre>
   </div>
 
   <div class="step-card">
@@ -502,11 +485,11 @@ pre.cmd {
   </div>
 
   <div class="step-card">
-    <div class="step-head"><span class="step-badge exp">Опыт 2</span><span class="step-title">Переключаем всю МАС на другую дисциплину за 10 секунд</span></div>
+    <div class="step-head"><span class="step-badge exp">Опыт 2</span><span class="step-title">Переключаем всю МАС на другую дисциплину</span></div>
     <div class="cmd-label">Отправьте в чат MultiTool (две команды подряд)</div>
     <pre class="cmd">Подключи набор программирование</pre>
     <pre class="cmd">Начинай</pre>
-    <p class="note">Та же пара агентов без единой правки кода проверяет лабораторные по Python и алгоритмам. Вернуть исходный набор по физике: <code>Подключи набор физика</code>.</p>
+    <p class="note">Доступные наборы: <code>программирование</code>, <code>химия</code>, <code>электротехника</code>, <code>физика</code> (возврат к исходному набору).</p>
   </div>
 
 </main>
