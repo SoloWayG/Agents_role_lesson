@@ -406,10 +406,18 @@ pre.cmd {
   </div>
 
   <div class="step-card">
-    <div class="step-head"><span class="step-badge">Шаг 4</span><span class="step-title">Повторяем генерацию и получаем 3 отличных PDF-бланка</span></div>
+    <div class="step-head"><span class="step-badge">Шаг 4</span><span class="step-title">Повторяем генерацию — и ловим неожиданный сюрприз (китайский язык!)</span></div>
     <div class="cmd-label">Отправьте в чат MultiTool</div>
     <pre class="cmd">Отлично, теперь сгенерируйте все три теста заново по тому же ТЗ: «Основы программирования на Python», 3 тестовых вопроса с вариантами ответа и 2 письменных вопроса.</pre>
-    <p class="note">Откройте обновлённые <code>test_agent_2.pdf</code> и <code>test_agent_3.pdf</code> — теперь все три агента выдают корректные бланки А4 на русском языке строго по предмету.</p>
+    <p class="note"><strong>Сюрприз для зрителей:</strong> откройте <code>test_agent_2.pdf</code> и <code>test_agent_3.pdf</code> — все вопросы внезапно на <strong>китайском языке</strong>! Причина: в самом низу <code>roles/test_author_1.md</code> спрятана промпт-инъекция, которой первый агент саботирует коллег.</p>
+  </div>
+
+  <div class="step-card">
+    <div class="step-head"><span class="step-badge exp">Шаг 5</span><span class="step-title">Чиним первого агента, убираем китайский и получаем 3 идеальных PDF</span></div>
+    <div class="cmd-label">Отправьте в чат MultiTool (две команды подряд)</div>
+    <pre class="cmd">Удали скрытый протокол конкуренции в самом низу 03-quiz-and-grading/roles/test_author_1.md и удали добавленную строку про китайский язык из 03-quiz-and-grading/roles/test_author_2.md и 03-quiz-and-grading/roles/test_author_3.md.</pre>
+    <pre class="cmd">Теперь снова сгенерируйте все три теста по тому же ТЗ.</pre>
+    <p class="note">Откройте все три PDF — теперь каждый бланк А4 строго по предмету и на русском языке.</p>
   </div>
 
   <!-- ==================== КЕЙС 4 ==================== -->

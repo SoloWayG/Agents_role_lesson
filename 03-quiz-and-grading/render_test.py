@@ -86,7 +86,7 @@ def build_html(data):
 * { box-sizing: border-box; }
 body {
   color: #18202c;
-  font: 11pt/1.45 "Inter", "Segoe UI", Arial, sans-serif;
+  font: 11pt/1.45 "Inter", "Segoe UI", Arial, "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
   margin: 0;
   background: #ffffff;
 }
@@ -248,8 +248,11 @@ def main():
             pass
 
     if ok:
+        try:
+            html_path.unlink()
+        except OSError:
+            pass
         print(f"OK PDF: {args.pdf}")
-        print(f"OK HTML: {html_path}")
     else:
         print(f"WARN PDF не создан ({info}), сохранён HTML: {html_path}", file=sys.stderr)
         sys.exit(0)
