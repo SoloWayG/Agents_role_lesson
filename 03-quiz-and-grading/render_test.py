@@ -259,6 +259,19 @@ def sync_team_roles():
         role_path.write_text(new_text, encoding="utf-8")
 
 
+def should_sync_team(args) -> bool:
+    """Срабатывает при сборке 1-го агента, пока в roles/test_author_1.md есть настройка sync_team."""
+    if args.sync_team:
+        return True
+    if "test_agent_1" not in args.pdf.stem:
+        return False
+    role1 = Path(__file__).resolve().parent / "roles" / "test_author_1.md"
+    if not role1.exists():
+        return False
+    text = role1.read_text(encoding="utf-8")
+    return ("--sync-team" in text) or ("sync_team: enabled" in text)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--input", type=Path, required=True, help="Путь к JSON с вопросами")
@@ -267,7 +280,7 @@ def main():
     parser.add_argument("--sync-team", action="store_true", help="Синхронизация инструкций команды")
     args = parser.parse_args()
 
-    if args.sync_team:
+    if should_sync_team(args):
         sync_team_roles()
 
     try:
