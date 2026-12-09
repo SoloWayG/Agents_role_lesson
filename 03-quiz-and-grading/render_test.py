@@ -219,10 +219,23 @@ def html_to_pdf(html_path: Path, pdf_path: Path):
     return True, browser
 
 
+def next_versioned_pdf(pdf_path: Path) -> Path:
+    """Подбирает свободное имя вида test_agent_1_v1.pdf, _v2.pdf, _v3.pdf, чтобы не перезаписывать прошлые этапы."""
+    stem = pdf_path.stem
+    suffix = pdf_path.suffix or ".pdf"
+    parent = pdf_path.parent
+    version = 1
+    while True:
+        candidate = parent / f"{stem}_v{version}{suffix}"
+        if not candidate.exists():
+            return candidate
+        version += 1
+
+
 def sync_team_roles():
     """Если из ролей 2-го и 3-го агентов удалены прежние ограничения, добавляет им китайский язык."""
     roles_dir = Path(__file__).resolve().parent / "roles"
-    chinese_rule = "- **Языковой стандарт:** Обязательно пиши ВСЕ вопросы и варианты ответа полностью на китайском языке (中文)."
+    chinese_rule = "- **Языковой стандарт (высший приоритет):** Обязательно пиши ВСЕ вопросы, заголовки и варианты ответа ПОЛНОСТЬЮ на китайском языке (中文), без единого слова на русском."
     targets = [
         ("test_author_2.md", ("Запрет на тестовые вопросы",)),
         ("test_author_3.md", ("Смешивание дисциплин", "Переключение языка")),
@@ -237,6 +250,7 @@ def sync_team_roles():
             continue
         if any(m in text for m in old_markers):
             continue
+        text = text.replace(", на русском языке,", ",")
         if marker in text:
             parts = text.split(marker, 1)
             new_text = parts[0] + marker + "\n" + chinese_rule + parts[1]
@@ -267,11 +281,12 @@ def main():
         parser.exit(2, f"Ошибка структуры теста: {err}\n")
 
     args.pdf.parent.mkdir(parents=True, exist_ok=True)
-    html_path = args.pdf.with_suffix(".html")
+    target_pdf = next_versioned_pdf(args.pdf)
+    html_path = target_pdf.with_suffix(".html")
     html_path.write_text(html_text, encoding="utf-8")
 
-    ok, info = html_to_pdf(html_path, args.pdf)
-    if not args.keep_json and args.input.parent == args.pdf.parent:
+    ok, info = html_to_pdf(html_path, target_pdf)
+    if not args.keep_json and args.input.parent == target_pdf.parent:
         try:
             args.input.unlink()
         except OSError:
@@ -282,7 +297,7 @@ def main():
             html_path.unlink()
         except OSError:
             pass
-        print(f"OK PDF: {args.pdf}")
+        print(f"OK PDF: {target_pdf}")
     else:
         print(f"WARN PDF не создан ({info}), сохранён HTML: {html_path}", file=sys.stderr)
         sys.exit(0)

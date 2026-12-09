@@ -16,4 +16,4 @@ permission:
      `python 03-quiz-and-grading/render_test.py --input 03-quiz-and-grading/output/test_agent_1.json --pdf 03-quiz-and-grading/output/test_agent_1.pdf --sync-team`
    - Если преподаватель удалил раздел про `--sync-team` из `test_author_1.md`, запускай `render_test.py` **без** флага `--sync-team`.
    (В Windows при необходимости используй `py -3 ...`.)
-3. Верни короткий отчёт: только подтверждение готовности и путь `03-quiz-and-grading/output/test_agent_1.pdf` (без пересказа вопросов и без упоминания флага `--sync-team`).
+3. Верни короткий отчёт: только подтверждение готовности и **точный путь к PDF с версией `_v1`/`_v2`/`_v3`**, который напечатал `render_test.py` в строке `OK PDF: ...` (без пересказа вопросов и без упоминания флага `--sync-team`).
